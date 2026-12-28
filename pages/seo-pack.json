@@ -2,12 +2,12 @@
   "commercial-leasing": {
     "key": "leasing",
     "title": "Commercial Vehicle Leasing in Texas | Texas Pro Fleet",
-    "description": "Commercial vehicle leasing for Texas businesses: open- and closed-end leases built around your miles, any make or model through nine company-owned dealerships, and lease vs. buy compared side by side.",
+    "description": "Commercial vehicle leasing for Texas businesses: open- and closed-end leases built around your miles, any make or model, and lease vs. buy compared.",
     "noindex": false,
     "og": {
       "title": "Commercial Vehicle Leasing in Texas | Texas Pro Fleet",
-      "description": "Commercial vehicle leasing for Texas businesses: open- and closed-end leases built around your miles, any make or model through nine company-owned dealerships, and lease vs. buy compared side by side.",
-      "image": "https://images.unsplash.com/photo-1587813369290-091c9d432daf?auto=format&fit=crop&q=75&w=2000",
+      "description": "Commercial vehicle leasing for Texas businesses: open- and closed-end leases built around your miles, any make or model, and lease vs. buy compared.",
+      "image": "https://images.unsplash.com/photo-1587813369290-091c9d432daf?auto=format&fit=crop&q=75&w=1200&h=630",
       "url": "https://www.texasprofleet.com/commercial-leasing"
     },
     "ld": {
@@ -18,7 +18,7 @@
           "@id": "https://www.texasprofleet.com/#org",
           "name": "Texas Pro Fleet",
           "url": "https://www.texasprofleet.com/",
-          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
+          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
           "telephone": "+1-713-715-4653",
           "email": "luke.prentiss@dmautoleasing.com",
           "areaServed": {
@@ -32,7 +32,7 @@
           "@id": "https://www.texasprofleet.com/commercial-leasing#page",
           "url": "https://www.texasprofleet.com/commercial-leasing",
           "name": "Commercial Vehicle Leasing in Texas | Texas Pro Fleet",
-          "description": "Commercial vehicle leasing for Texas businesses: open- and closed-end leases built around your miles, any make or model through nine company-owned dealerships, and lease vs. buy compared side by side.",
+          "description": "Commercial vehicle leasing for Texas businesses: open- and closed-end leases built around your miles, any make or model, and lease vs. buy compared.",
           "isPartOf": {
             "@type": "WebSite",
             "url": "https://www.texasprofleet.com/",
@@ -71,7 +71,7 @@
             "name": "Texas"
           },
           "url": "https://www.texasprofleet.com/commercial-leasing",
-          "description": "Commercial vehicle leasing for Texas businesses: open- and closed-end leases built around your miles, any make or model through nine company-owned dealerships, and lease vs. buy compared side by side."
+          "description": "Commercial vehicle leasing for Texas businesses: open- and closed-end leases built around your miles, any make or model, and lease vs. buy compared."
         },
         {
           "@type": "FAQPage",
@@ -132,12 +132,12 @@
   "fleet-strategy": {
     "key": "strategy",
     "title": "Fleet Strategy & Replacement Planning | Texas Pro Fleet",
-    "description": "Fleet strategy for Texas businesses: track every vehicle’s physical and financial health, get a clear keep, monitor, replace or add call, and time replacements before repairs and lost equity cost you.",
+    "description": "Fleet strategy for Texas businesses: track each vehicle's health, get a clear keep, monitor, replace or add call, and time replacements to protect equity.",
     "noindex": false,
     "og": {
       "title": "Fleet Strategy & Replacement Planning | Texas Pro Fleet",
-      "description": "Fleet strategy for Texas businesses: track every vehicle’s physical and financial health, get a clear keep, monitor, replace or add call, and time replacements before repairs and lost equity cost you.",
-      "image": "https://static.wixstatic.com/media/d12b1c_42b01c71b45d4d118ce3c7332ee3573e~mv2.png",
+      "description": "Fleet strategy for Texas businesses: track each vehicle's health, get a clear keep, monitor, replace or add call, and time replacements to protect equity.",
+      "image": "https://static.wixstatic.com/media/d12b1c_42b01c71b45d4d118ce3c7332ee3573e~mv2.png/v1/fill/w_1200,h_630,al_c,q_80/og.jpg",
       "url": "https://www.texasprofleet.com/fleet-strategy"
     },
     "ld": {
@@ -148,7 +148,7 @@
           "@id": "https://www.texasprofleet.com/#org",
           "name": "Texas Pro Fleet",
           "url": "https://www.texasprofleet.com/",
-          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
+          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
           "telephone": "+1-713-715-4653",
           "email": "luke.prentiss@dmautoleasing.com",
           "areaServed": {
@@ -162,7 +162,7 @@
           "@id": "https://www.texasprofleet.com/fleet-strategy#page",
           "url": "https://www.texasprofleet.com/fleet-strategy",
           "name": "Fleet Strategy & Replacement Planning | Texas Pro Fleet",
-          "description": "Fleet strategy for Texas businesses: track every vehicle’s physical and financial health, get a clear keep, monitor, replace or add call, and time replacements before repairs and lost equity cost you.",
+          "description": "Fleet strategy for Texas businesses: track each vehicle's health, get a clear keep, monitor, replace or add call, and time replacements to protect equity.",
           "isPartOf": {
             "@type": "WebSite",
             "url": "https://www.texasprofleet.com/",
@@ -201,7 +201,7 @@
             "name": "Texas"
           },
           "url": "https://www.texasprofleet.com/fleet-strategy",
-          "description": "Fleet strategy for Texas businesses: track every vehicle’s physical and financial health, get a clear keep, monitor, replace or add call, and time replacements before repairs and lost equity cost you."
+          "description": "Fleet strategy for Texas businesses: track each vehicle's health, get a clear keep, monitor, replace or add call, and time replacements to protect equity."
         },
         {
           "@type": "FAQPage",
@@ -254,12 +254,12 @@
   "fleet-reports": {
     "key": "reports",
     "title": "Free Fleet Forecast & Fleet Strategy Report | Texas Pro Fleet",
-    "description": "Request a complimentary Fleet Forecast: estimated equity, mileage and warranty exposure and three next steps for your vehicles. Explore a full interactive sample Fleet Evaluation & Strategy Report.",
+    "description": "Request a free Fleet Forecast: estimated equity, mileage and warranty exposure plus three next steps. Explore a full interactive sample fleet report.",
     "noindex": false,
     "og": {
       "title": "Free Fleet Forecast & Fleet Strategy Report | Texas Pro Fleet",
-      "description": "Request a complimentary Fleet Forecast: estimated equity, mileage and warranty exposure and three next steps for your vehicles. Explore a full interactive sample Fleet Evaluation & Strategy Report.",
-      "image": "https://static.wixstatic.com/media/d12b1c_f08267691f9f4b85ac2652634e9881b5~mv2.png",
+      "description": "Request a free Fleet Forecast: estimated equity, mileage and warranty exposure plus three next steps. Explore a full interactive sample fleet report.",
+      "image": "https://static.wixstatic.com/media/d12b1c_f08267691f9f4b85ac2652634e9881b5~mv2.png/v1/fill/w_1200,h_630,al_c,q_80/og.jpg",
       "url": "https://www.texasprofleet.com/fleet-reports"
     },
     "ld": {
@@ -270,7 +270,7 @@
           "@id": "https://www.texasprofleet.com/#org",
           "name": "Texas Pro Fleet",
           "url": "https://www.texasprofleet.com/",
-          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
+          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
           "telephone": "+1-713-715-4653",
           "email": "luke.prentiss@dmautoleasing.com",
           "areaServed": {
@@ -284,7 +284,7 @@
           "@id": "https://www.texasprofleet.com/fleet-reports#page",
           "url": "https://www.texasprofleet.com/fleet-reports",
           "name": "Free Fleet Forecast & Fleet Strategy Report | Texas Pro Fleet",
-          "description": "Request a complimentary Fleet Forecast: estimated equity, mileage and warranty exposure and three next steps for your vehicles. Explore a full interactive sample Fleet Evaluation & Strategy Report.",
+          "description": "Request a free Fleet Forecast: estimated equity, mileage and warranty exposure plus three next steps. Explore a full interactive sample fleet report.",
           "isPartOf": {
             "@type": "WebSite",
             "url": "https://www.texasprofleet.com/",
@@ -323,7 +323,129 @@
             "name": "Texas"
           },
           "url": "https://www.texasprofleet.com/fleet-reports",
-          "description": "Request a complimentary Fleet Forecast: estimated equity, mileage and warranty exposure and three next steps for your vehicles. Explore a full interactive sample Fleet Evaluation & Strategy Report."
+          "description": "Request a free Fleet Forecast: estimated equity, mileage and warranty exposure plus three next steps. Explore a full interactive sample fleet report."
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is the Fleet Forecast really free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The complimentary Fleet Forecast is a 2–3 page snapshot of your fleet with no obligation. We walk you through it by phone."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What do I need to request one?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Start with one vehicle: the year, make and model, current mileage, miles per year and an estimated payoff. Estimates are fine. Have the VIN handy if you can."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How is the full report different?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The full Fleet Evaluation & Strategy Report covers every vehicle in depth: equity, 12, 24 and 36-month forecasts, replacement priorities, cost per mile, warranty exposure, a 36-month calendar and an action plan."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are the values guaranteed?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Values and forecasts are estimates based on the information provided and current market evidence. They guide decisions; they are not promises of future value. Confirm tax and accounting questions with your CPA."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who sees my report?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Your report is shared with you through a private link with a PIN, or in your My Fleet portal. It isn’t public."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "how-it-works": {
+    "key": "how-it-works",
+    "title": "How the Fleet Evaluation & Strategy Report Works | Texas Pro Fleet",
+    "description": "See how Texas Pro Fleet works: a free Fleet Forecast, a phone walkthrough, then a full report with keep, monitor, replace or add calls for every vehicle.",
+    "noindex": false,
+    "og": {
+      "title": "How the Fleet Evaluation & Strategy Report Works | Texas Pro Fleet",
+      "description": "See how Texas Pro Fleet works: a free Fleet Forecast, a phone walkthrough, then a full report with keep, monitor, replace or add calls for every vehicle.",
+      "image": "https://static.wixstatic.com/media/d12b1c_f08267691f9f4b85ac2652634e9881b5~mv2.png/v1/fill/w_1200,h_630,al_c,q_80/og.jpg",
+      "url": "https://www.texasprofleet.com/how-it-works"
+    },
+    "ld": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.texasprofleet.com/#org",
+          "name": "Texas Pro Fleet",
+          "url": "https://www.texasprofleet.com/",
+          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
+          "telephone": "+1-713-715-4653",
+          "email": "luke.prentiss@dmautoleasing.com",
+          "areaServed": {
+            "@type": "State",
+            "name": "Texas"
+          },
+          "description": "Commercial vehicle leasing and fleet strategy for growing businesses across Texas."
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://www.texasprofleet.com/how-it-works#page",
+          "url": "https://www.texasprofleet.com/how-it-works",
+          "name": "How the Fleet Evaluation & Strategy Report Works | Texas Pro Fleet",
+          "description": "See how Texas Pro Fleet works: a free Fleet Forecast, a phone walkthrough, then a full report with keep, monitor, replace or add calls for every vehicle.",
+          "isPartOf": {
+            "@type": "WebSite",
+            "url": "https://www.texasprofleet.com/",
+            "name": "Texas Pro Fleet"
+          },
+          "publisher": {
+            "@id": "https://www.texasprofleet.com/#org"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.texasprofleet.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "How It Works",
+              "item": "https://www.texasprofleet.com/how-it-works"
+            }
+          ]
+        },
+        {
+          "@type": "Service",
+          "name": "Fleet evaluation and strategy reports",
+          "serviceType": "Fleet evaluation and strategy reports",
+          "provider": {
+            "@id": "https://www.texasprofleet.com/#org"
+          },
+          "areaServed": {
+            "@type": "State",
+            "name": "Texas"
+          },
+          "url": "https://www.texasprofleet.com/how-it-works",
+          "description": "See how Texas Pro Fleet works: a free Fleet Forecast, a phone walkthrough, then a full report with keep, monitor, replace or add calls for every vehicle."
         },
         {
           "@type": "FAQPage",
@@ -376,12 +498,12 @@
   "about": {
     "key": "about",
     "title": "About Texas Pro Fleet | Fleet Leasing & Strategy for Texas Businesses",
-    "description": "Texas Pro Fleet helps Texas businesses acquire, manage and replace vehicles with fleet pricing, commercial leasing and ongoing fleet strategy, backed by nine company-owned dealerships and 50+ years of experience.",
+    "description": "Texas Pro Fleet helps Texas businesses acquire, manage and replace vehicles with fleet pricing, commercial leasing and strategy from nine dealerships.",
     "noindex": false,
     "og": {
       "title": "About Texas Pro Fleet | Fleet Leasing & Strategy for Texas Businesses",
-      "description": "Texas Pro Fleet helps Texas businesses acquire, manage and replace vehicles with fleet pricing, commercial leasing and ongoing fleet strategy, backed by nine company-owned dealerships and 50+ years of experience.",
-      "image": "https://images.unsplash.com/photo-1746311528667-1038fe0c8c46?auto=format&fit=crop&q=75&w=2000",
+      "description": "Texas Pro Fleet helps Texas businesses acquire, manage and replace vehicles with fleet pricing, commercial leasing and strategy from nine dealerships.",
+      "image": "https://images.unsplash.com/photo-1746311528667-1038fe0c8c46?auto=format&fit=crop&q=75&w=1200&h=630",
       "url": "https://www.texasprofleet.com/about"
     },
     "ld": {
@@ -392,7 +514,7 @@
           "@id": "https://www.texasprofleet.com/#org",
           "name": "Texas Pro Fleet",
           "url": "https://www.texasprofleet.com/",
-          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
+          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
           "telephone": "+1-713-715-4653",
           "email": "luke.prentiss@dmautoleasing.com",
           "areaServed": {
@@ -406,7 +528,7 @@
           "@id": "https://www.texasprofleet.com/about#page",
           "url": "https://www.texasprofleet.com/about",
           "name": "About Texas Pro Fleet | Fleet Leasing & Strategy for Texas Businesses",
-          "description": "Texas Pro Fleet helps Texas businesses acquire, manage and replace vehicles with fleet pricing, commercial leasing and ongoing fleet strategy, backed by nine company-owned dealerships and 50+ years of experience.",
+          "description": "Texas Pro Fleet helps Texas businesses acquire, manage and replace vehicles with fleet pricing, commercial leasing and strategy from nine dealerships.",
           "isPartOf": {
             "@type": "WebSite",
             "url": "https://www.texasprofleet.com/",
@@ -473,12 +595,12 @@
   "contact": {
     "key": "contact",
     "title": "Contact Texas Pro Fleet | Schedule a Fleet Strategy Call",
-    "description": "Schedule a free strategy call with Texas Pro Fleet about commercial vehicle leasing, fleet replacement planning or buying and selling a business. Serving businesses across Texas.",
+    "description": "Schedule a free strategy call with Texas Pro Fleet about commercial vehicle leasing, fleet replacement planning or buying and selling a business in Texas.",
     "noindex": false,
     "og": {
       "title": "Contact Texas Pro Fleet | Schedule a Fleet Strategy Call",
-      "description": "Schedule a free strategy call with Texas Pro Fleet about commercial vehicle leasing, fleet replacement planning or buying and selling a business. Serving businesses across Texas.",
-      "image": "https://images.unsplash.com/photo-1547269257-ee55681ca2cd?auto=format&fit=crop&q=75&w=2000",
+      "description": "Schedule a free strategy call with Texas Pro Fleet about commercial vehicle leasing, fleet replacement planning or buying and selling a business in Texas.",
+      "image": "https://images.unsplash.com/photo-1547269257-ee55681ca2cd?auto=format&fit=crop&q=75&w=1200&h=630",
       "url": "https://www.texasprofleet.com/contact"
     },
     "ld": {
@@ -489,7 +611,7 @@
           "@id": "https://www.texasprofleet.com/#org",
           "name": "Texas Pro Fleet",
           "url": "https://www.texasprofleet.com/",
-          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
+          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
           "telephone": "+1-713-715-4653",
           "email": "luke.prentiss@dmautoleasing.com",
           "areaServed": {
@@ -503,7 +625,7 @@
           "@id": "https://www.texasprofleet.com/contact#page",
           "url": "https://www.texasprofleet.com/contact",
           "name": "Contact Texas Pro Fleet | Schedule a Fleet Strategy Call",
-          "description": "Schedule a free strategy call with Texas Pro Fleet about commercial vehicle leasing, fleet replacement planning or buying and selling a business. Serving businesses across Texas.",
+          "description": "Schedule a free strategy call with Texas Pro Fleet about commercial vehicle leasing, fleet replacement planning or buying and selling a business in Texas.",
           "isPartOf": {
             "@type": "WebSite",
             "url": "https://www.texasprofleet.com/",
@@ -570,12 +692,12 @@
   "business-transitions": {
     "key": "business",
     "title": "Fleet Help When Buying or Selling a Business | Texas Pro Fleet",
-    "description": "Buying or selling a business in Texas? Get the fleet right before you sign: vehicle values against payoff, lease obligations, a documented fleet schedule and financing structured for how buyers value the business.",
+    "description": "Buying or selling a business in Texas? Get the fleet right first: vehicle values vs. payoff, lease obligations and a documented fleet schedule.",
     "noindex": false,
     "og": {
       "title": "Fleet Help When Buying or Selling a Business | Texas Pro Fleet",
-      "description": "Buying or selling a business in Texas? Get the fleet right before you sign: vehicle values against payoff, lease obligations, a documented fleet schedule and financing structured for how buyers value the business.",
-      "image": "https://images.unsplash.com/photo-1521790797524-b2497295b8a0?auto=format&fit=crop&q=75&w=2000",
+      "description": "Buying or selling a business in Texas? Get the fleet right first: vehicle values vs. payoff, lease obligations and a documented fleet schedule.",
+      "image": "https://images.unsplash.com/photo-1521790797524-b2497295b8a0?auto=format&fit=crop&q=75&w=1200&h=630",
       "url": "https://www.texasprofleet.com/business-transitions"
     },
     "ld": {
@@ -586,7 +708,7 @@
           "@id": "https://www.texasprofleet.com/#org",
           "name": "Texas Pro Fleet",
           "url": "https://www.texasprofleet.com/",
-          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
+          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
           "telephone": "+1-713-715-4653",
           "email": "luke.prentiss@dmautoleasing.com",
           "areaServed": {
@@ -600,7 +722,7 @@
           "@id": "https://www.texasprofleet.com/business-transitions#page",
           "url": "https://www.texasprofleet.com/business-transitions",
           "name": "Fleet Help When Buying or Selling a Business | Texas Pro Fleet",
-          "description": "Buying or selling a business in Texas? Get the fleet right before you sign: vehicle values against payoff, lease obligations, a documented fleet schedule and financing structured for how buyers value the business.",
+          "description": "Buying or selling a business in Texas? Get the fleet right first: vehicle values vs. payoff, lease obligations and a documented fleet schedule.",
           "isPartOf": {
             "@type": "WebSite",
             "url": "https://www.texasprofleet.com/",
@@ -639,7 +761,7 @@
             "name": "Texas"
           },
           "url": "https://www.texasprofleet.com/business-transitions",
-          "description": "Buying or selling a business in Texas? Get the fleet right before you sign: vehicle values against payoff, lease obligations, a documented fleet schedule and financing structured for how buyers value the business."
+          "description": "Buying or selling a business in Texas? Get the fleet right first: vehicle values vs. payoff, lease obligations and a documented fleet schedule."
         },
         {
           "@type": "FAQPage",
@@ -689,7 +811,7 @@
     "og": {
       "title": "Privacy Policy | Texas Pro Fleet",
       "description": "How Texas Pro Fleet collects, uses and protects information from website visitors, customers and portal users.",
-      "image": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
+      "image": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1200,h_630,al_c,q_90/og.png",
       "url": "https://www.texasprofleet.com/privacy-policy"
     },
     "ld": {
@@ -700,7 +822,7 @@
           "@id": "https://www.texasprofleet.com/#org",
           "name": "Texas Pro Fleet",
           "url": "https://www.texasprofleet.com/",
-          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
+          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
           "telephone": "+1-713-715-4653",
           "email": "luke.prentiss@dmautoleasing.com",
           "areaServed": {
@@ -752,7 +874,7 @@
     "og": {
       "title": "Terms of Use | Texas Pro Fleet",
       "description": "Terms of use for the Texas Pro Fleet website, reports and My Fleet customer portal.",
-      "image": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
+      "image": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1200,h_630,al_c,q_90/og.png",
       "url": "https://www.texasprofleet.com/terms"
     },
     "ld": {
@@ -763,7 +885,7 @@
           "@id": "https://www.texasprofleet.com/#org",
           "name": "Texas Pro Fleet",
           "url": "https://www.texasprofleet.com/",
-          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
+          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
           "telephone": "+1-713-715-4653",
           "email": "luke.prentiss@dmautoleasing.com",
           "areaServed": {
@@ -815,7 +937,7 @@
     "og": {
       "title": "Page not found | Texas Pro Fleet",
       "description": "The page you were looking for could not be found.",
-      "image": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
+      "image": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1200,h_630,al_c,q_90/og.png",
       "url": "https://www.texasprofleet.com/404"
     },
     "ld": {
@@ -826,7 +948,7 @@
           "@id": "https://www.texasprofleet.com/#org",
           "name": "Texas Pro Fleet",
           "url": "https://www.texasprofleet.com/",
-          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
+          "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
           "telephone": "+1-713-715-4653",
           "email": "luke.prentiss@dmautoleasing.com",
           "areaServed": {

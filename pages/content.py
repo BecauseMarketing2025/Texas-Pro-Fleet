@@ -2,7 +2,7 @@
 # Copy rules: "we" voice, company-forward; no invented statistics; estimates are never promises.
 
 UNS = lambda pid, w=2000: f'https://images.unsplash.com/photo-{pid}?auto=format&fit=crop&q=75&w={w}'
-WIX = lambda f: f'https://static.wixstatic.com/media/{f}'
+WIX = lambda f: f'https://static.wixstatic.com/media/{f}' + ('/v1/fit/w_1920,h_1920,q_85/img.webp' if f.endswith('.png') else '')
 
 PHONE_DISPLAY = '713.715.4653'
 PHONE_HREF = 'tel:+17137154653'
@@ -41,7 +41,7 @@ LEASE_FAQ = [
 PAGES.append(dict(
  key='leasing', path='/commercial-leasing', file='page-commercial-leasing.html', nav='Commercial Leasing',
  title='Commercial Vehicle Leasing in Texas | Texas Pro Fleet',
- desc='Commercial vehicle leasing for Texas businesses: open- and closed-end leases built around your miles, any make or model through nine company-owned dealerships, and lease vs. buy compared side by side.',
+ desc='Commercial vehicle leasing for Texas businesses: open- and closed-end leases built around your miles, any make or model, and lease vs. buy compared.',
  h1='Commercial leasing, built around the miles you <em>actually drive</em>.', k='Commercial leasing',
  lede='Open- and closed-end leases for trucks, vans and executive vehicles, sourced through nine company-owned dealerships and a nationwide network of dealer partners. One vehicle or an entire fleet, structured around how your business really uses it.',
  img=UNS('1587813369290-091c9d432daf'), img_alt='A row of white work vans',
@@ -127,7 +127,7 @@ STRAT_FAQ = [
 PAGES.append(dict(
  key='strategy', path='/fleet-strategy', file='page-fleet-strategy.html', nav='Fleet Strategy',
  title='Fleet Strategy & Replacement Planning | Texas Pro Fleet',
- desc='Fleet strategy for Texas businesses: track every vehicle&rsquo;s physical and financial health, get a clear keep, monitor, replace or add call, and time replacements before repairs and lost equity cost you.',
+ desc='Fleet strategy for Texas businesses: track each vehicle\'s health, get a clear keep, monitor, replace or add call, and time replacements to protect equity.',
  h1='Manage every vehicle like the <em>asset</em> it is.', k='Fleet strategy',
  lede='A vehicle wears out on the road and on the balance sheet. We watch both, give every vehicle a clear next step, and time replacements so equity works for you instead of against you.',
  img=WIX('d12b1c_42b01c71b45d4d118ce3c7332ee3573e~mv2.png'), img_alt='Fleet manager reviewing vehicle data',
@@ -203,7 +203,7 @@ REP_FAQ = [
 PAGES.append(dict(
  key='reports', path='/fleet-reports', file='page-fleet-reports.html', nav='Reports',
  title='Free Fleet Forecast & Fleet Strategy Report | Texas Pro Fleet',
- desc='Request a complimentary Fleet Forecast: estimated equity, mileage and warranty exposure and three next steps for your vehicles. Explore a full interactive sample Fleet Evaluation & Strategy Report.',
+ desc='Request a free Fleet Forecast: estimated equity, mileage and warranty exposure plus three next steps. Explore a full interactive sample fleet report.',
  h1='Know where your fleet stands <em>before your next move</em>.', k='Fleet Forecast &amp; reports',
  lede='Start with a complimentary Fleet Forecast: a 2&ndash;3 page snapshot of estimated equity, mileage and warranty exposure, and three prioritized next steps. When you&rsquo;re ready, the full Fleet Evaluation &amp; Strategy Report covers every vehicle in depth.',
  img=WIX('d12b1c_f08267691f9f4b85ac2652634e9881b5~mv2.png'), img_alt='Fleet Evaluation and Strategy Report on a tablet',
@@ -250,7 +250,7 @@ ABOUT_FAQ = [
 PAGES.append(dict(
  key='about', path='/about', file='page-about.html', nav='About Us',
  title='About Texas Pro Fleet | Fleet Leasing & Strategy for Texas Businesses',
- desc='Texas Pro Fleet helps Texas businesses acquire, manage and replace vehicles with fleet pricing, commercial leasing and ongoing fleet strategy, backed by nine company-owned dealerships and 50+ years of experience.',
+ desc='Texas Pro Fleet helps Texas businesses acquire, manage and replace vehicles with fleet pricing, commercial leasing and strategy from nine dealerships.',
  h1='Fleet strategy from people who know <em>vehicles and finance</em>.', k='About Texas Pro Fleet',
  lede='We help growing Texas businesses acquire smarter, manage better and replace strategically. That means the right vehicle for the work, a structure that protects cash flow, and a plan for when each vehicle should go.',
  img=UNS('1746311528667-1038fe0c8c46'), img_alt='Houston skyline',
@@ -298,7 +298,7 @@ CON_FAQ = [
 PAGES.append(dict(
  key='contact', path='/contact', file='page-contact.html', nav='Contact',
  title='Contact Texas Pro Fleet | Schedule a Fleet Strategy Call',
- desc='Schedule a free strategy call with Texas Pro Fleet about commercial vehicle leasing, fleet replacement planning or buying and selling a business. Serving businesses across Texas.',
+ desc='Schedule a free strategy call with Texas Pro Fleet about commercial vehicle leasing, fleet replacement planning or buying and selling a business in Texas.',
  h1='Schedule a <em>strategy call</em>.', k='Contact',
  lede='A short call, by phone, about your next vehicle decision. One vehicle or an entire fleet, no obligation.',
  img=UNS('1547269257-ee55681ca2cd'), img_alt='A crew-cab pickup on the road',
@@ -341,7 +341,7 @@ BIZ_FAQ = [
 PAGES.append(dict(
  key='business', path='/business-transitions', file='page-business-transitions.html', nav='Buying or Selling a Business',
  title='Fleet Help When Buying or Selling a Business | Texas Pro Fleet',
- desc='Buying or selling a business in Texas? Get the fleet right before you sign: vehicle values against payoff, lease obligations, a documented fleet schedule and financing structured for how buyers value the business.',
+ desc='Buying or selling a business in Texas? Get the fleet right first: vehicle values vs. payoff, lease obligations and a documented fleet schedule.',
  h1='Your fleet is <em>part of the deal</em>.', k='Buying or selling a business',
  lede='Vehicles show up on both sides of a transaction: as assets, as debt, and as a cost that shapes earnings. Get them right before you sign.',
  img=UNS('1521790797524-b2497295b8a0'), img_alt='Business owners shaking hands on a deal',
@@ -442,3 +442,7 @@ PAGES.append(dict(
  h1='This road <em>doesn&rsquo;t go through</em>.', k='Page not found', lede='The page you were looking for has moved or doesn&rsquo;t exist. Here are the best places to pick back up.',
  notfound=True, faqs=[], service=None,
  body=related(['leasing', 'strategy', 'reports', 'industries', 'about', 'contact']), cta_h=None))
+
+# ---------------------------------------------------------------- HOW IT WORKS (presenter walkthrough)
+import how_it_works
+PAGES.insert(3, how_it_works.page(globals()))

@@ -12,7 +12,7 @@ HOME = open(os.path.join(ROOT, 'homepage-embed.html')).read()
 INDS = [x['data'] for x in json.load(open(os.path.join(ROOT, 'industries', 'items.json')))]
 INDS.sort(key=lambda x: x.get('order', 99))
 SITE = 'https://www.texasprofleet.com'
-LOGO = 'https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp'
+LOGO = 'https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png'
 LOGO_IMG = f'{LOGO}/v1/fit/w_800,h_260,al_c,q_90/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png'
 
 BASE_CSS = SRC[SRC.index('<style>') + 7:SRC.index('</style>')]
@@ -487,7 +487,7 @@ def build_page(p, sample):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..800;1,100,400&display=swap" rel="stylesheet">
-<style>{BASE_CSS}{PAGE_CSS}{navkit.css()}{extra_css}
+<style>{BASE_CSS}{PAGE_CSS}{navkit.css()}{extra_css}{p.get('css', '')}
 </style>
 </head>
 <body>
@@ -501,6 +501,7 @@ def build_page(p, sample):
 <script>{JS.replace("__PAGE__", page_js)}</script>
 <script>{navkit.js(bool(p.get('sample')))}</script>
 {"<script>" + extra_js + "</script>" if extra_js else ""}
+{"<script>" + p["js"] + "</script>" if p.get("js") else ""}
 </body>
 </html>
 '''
@@ -515,6 +516,16 @@ def strip(s):
     s = re.sub(r'<[^>]+>', '', s)
     return html.unescape(s).replace(' ', ' ').strip()
 
+
+def og_image(u):
+    # social previews: Wix-hosted images as a 1200x630 crop (the logo: fitted, not cropped) instead of multi-MB originals
+    if 'static.wixstatic.com/media/' in u:
+        base = u.split('/v1/')[0]
+        if base.lower().endswith(('.png', '.jpg', '.jpeg')):
+            return base + ('/v1/fit/w_1200,h_630,al_c,q_90/og.png' if base == LOGO else '/v1/fill/w_1200,h_630,al_c,q_80/og.jpg')
+    if 'images.unsplash.com' in u:
+        return u.replace('&w=2000', '&w=1200&h=630')
+    return u
 
 def seo_table():
     org = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Texas Pro Fleet', 'url': SITE + '/', 'logo': LOGO,
@@ -535,7 +546,7 @@ def seo_table():
         if p.get('faqs'):
             graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': strip(q), 'acceptedAnswer': {'@type': 'Answer', 'text': strip(a)}} for q, a in p['faqs']]})
         table[p['path'].strip('/')] = {'key': p['key'], 'title': strip(p['title']), 'description': strip(p['desc']), 'noindex': p['key'] == '404',
-                                       'og': {'title': strip(p['title']), 'description': strip(p['desc']), 'image': (p.get('img') or LOGO), 'url': url},
+                                       'og': {'title': strip(p['title']), 'description': strip(p['desc']), 'image': og_image(p.get('img') or LOGO), 'url': url},
                                        'ld': {'@context': 'https://schema.org', '@graph': graph}}
     return table
 
