@@ -114,6 +114,11 @@ ul.b{list-style:none;padding:0;display:grid;gap:clamp(8px,1.6vh,14px)}ul.b li{di
 .vis .hv__bar b{font-size:1.05em}
 .hv__bars i{height:calc(.9em + 2px)}.hv__f{min-height:3.4em}.c b{font-size:2.4em}
 .lede{color:#C9D2D9;font-size:clamp(1.1rem,2.8vh,1.6rem);line-height:1.5;max-width:40ch;margin-top:clamp(16px,3vh,30px)}
+.bgi{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;opacity:.34;filter:saturate(.85)}
+.bgi::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,39,53,.96) 0%,rgba(20,39,53,.78) 48%,rgba(20,39,53,.42) 100%),linear-gradient(0deg,var(--navy) 0%,rgba(20,39,53,0) 30%)}
+.bgi--c::after{background:radial-gradient(ellipse at center,rgba(20,39,53,.7),rgba(20,39,53,.95))}
+.slide>*:not(.bgi){position:relative;z-index:1}
+.chips3{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(18px,4vh,40px)}.chips3 span{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);border-radius:999px;padding:12px 20px;font-weight:600;font-size:clamp(.92rem,2.1vh,1.12rem)}
 .big{font-family:var(--wide);font-weight:500;letter-spacing:-.045em;line-height:.98;font-variation-settings:"wdth" 112;font-size:clamp(2.4rem,min(7vw,13vh),6.4rem);max-width:15ch}
 .big em{font-style:normal;color:var(--amber-2)}
 .pain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vh,18px);margin-top:clamp(16px,3vh,32px);max-width:1000px}
@@ -180,23 +185,29 @@ DECK_JS = r"""
 })();
 """
 
+def U(pid):
+    return f'https://images.unsplash.com/photo-{pid}?auto=format&fit=crop&q=75&w=1920'
+
+def bg(url, cls=''):
+    return f'<div class="bgi {cls}" style="background-image:url({url})" aria-hidden="true"></div>'
+
 def page(ns):
     WIX = ns['WIX']
     LOGO_IMG = 'https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_800,h_260,al_c,q_90/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png'
     slides, dots = [], []
-    title = ('<section class="slide" aria-label="Introduction"><div class="end"><div class="anim"><p class="k">Texas Pro Fleet</p>'
+    title = ('<section class="slide" aria-label="Introduction">'+bg(WIX('d12b1c_f08267691f9f4b85ac2652634e9881b5~mv2.png')+'/v1/fill/w_1920,h_1080,al_c,q_75/bg.jpg','bgi--c')+'<div class="end"><div class="anim"><p class="k">Texas Pro Fleet</p>'
              '<h1 style="margin-top:20px">Your fleet, <em>planned</em><br>36 months ahead.</h1>'
              '<p class="lede">How the Fleet Evaluation &amp; Strategy Report works, in six steps.</p>'
              '<p class="hint">Use <kbd>&rarr;</kbd> <kbd>&larr;</kbd> or swipe &nbsp;&middot;&nbsp; <kbd>F</kbd> for full screen</p>'
              '<div class="acts"><button class="btn" type="button" onclick="document.getElementById(\'next\').click()">Start <span aria-hidden="true">&rarr;</span></button></div></div></div></section>')
     slides.append(title)
-    slides.append('<section class="slide" aria-label="The problem"><div class="anim" style="max-width:1300px;margin:0 auto;width:100%"><p class="k">The problem</p>'
+    slides.append('<section class="slide" aria-label="The problem">'+bg(U('1547269257-ee55681ca2cd'))+'<div class="anim" style="max-width:1300px;margin:0 auto;width:100%"><p class="k">Why &middot; The problem</p>'
                   '<h2 class="big" style="margin-top:18px;font-size:clamp(2.2rem,min(5.2vw,9.6vh),5.2rem);max-width:19ch">Most fleets are replaced <em>when something breaks</em>, not when the numbers say so.</h2>'
                   '<div class="pain"><div><b>No one is watching the numbers</b>What each vehicle is worth, what is owed and when warranty ends live in different places, if they are tracked at all.</div>'
                   '<div><b>Decisions get made in a hurry</b>A repair bill or a new job forces a purchase on someone else&rsquo;s timeline.</div>'
                   '<div><b>Equity quietly disappears</b>Vehicles are kept past the point where they are worth more than they cost to hold.</div>'
                   '<div><b>Dealers sell, they don&rsquo;t plan</b>Most conversations are about one vehicle today, not your whole fleet over three years.</div></div></div></section>')
-    slides.append('<section class="slide" aria-label="What it costs"><div class="split"><div class="anim"><p class="k">The cost of waiting</p>'
+    slides.append('<section class="slide" aria-label="What it costs">'+bg(U('1587813369290-091c9d432daf'))+'<div class="split"><div class="anim"><p class="k">Why &middot; The cost of waiting</p>'
                   '<h2 class="big" style="font-size:clamp(2.2rem,min(5.6vw,11vh),5rem)">What guessing <em>can cost</em> you.</h2>'
                   '<p class="t" style="margin-top:18px">None of these show up on a single invoice. They show up as money you did not have when you needed it.</p>'
                   '<ul class="b"><li>Equity lost by holding a vehicle too long</li><li>Repair bills just after warranty ends</li><li>Capital needed all at once, on short notice</li><li>Downtime when a work truck fails on the job</li></ul></div>'
@@ -207,17 +218,22 @@ def page(ns):
                   '<div class="hv__t"><span>Repair bills after warranty</span><b class="dn">&minus;$3,500</b><i></i></div>'
                   '<div class="hv__t"><span>Gap on one vehicle</span><b class="dn">~$10,500</b><i></i></div>'
                   '<p class="hv__fine">Illustrative numbers only. Actual values, balances and repair costs vary by vehicle. Multiply by every vehicle in your fleet.</p></div></div></div></section>')
+    slides.append('<section class="slide" aria-label="Our solution">'+bg(WIX('d12b1c_42b01c71b45d4d118ce3c7332ee3573e~mv2.png')+'/v1/fill/w_1920,h_1080,al_c,q_75/bg.jpg')+'<div class="anim" style="max-width:1300px;margin:0 auto;width:100%"><p class="k">What &middot; Our solution</p>'
+                  '<h2 class="big" style="margin-top:18px;font-size:clamp(2.2rem,min(5.4vw,10vh),5.4rem);max-width:19ch">So we built a way to <em>maximize</em> your vehicles&rsquo; value and <em>minimize</em> your risk.</h2>'
+                  '<p class="lede">It&rsquo;s called the Fleet Evaluation &amp; Strategy Report: a clear plan for every vehicle you run.</p>'
+                  '<div class="chips3"><span>Know what every vehicle is worth</span><span>See problems before they cost you</span><span>Decide on a plan, not a hunch</span></div>'
+                  '<p class="hint" style="margin-top:clamp(18px,4vh,36px)">Next: how it works, in six steps.</p></div></section>')
     for n, s in enumerate(STEPS, 1):
         li = ''.join(f'<li>{x}</li>' for x in s['b'])
-        slides.append(f'<section class="slide" aria-label="Step {n}: {s["t"]}"><div class="split"><div class="anim"><div class="num" aria-hidden="true">0{n}</div><p class="k">{s["k"]} of 6</p><h2>{s["t"]}</h2><p class="sub">{s["s"]}</p><p class="t">{s["p"]}</p><ul class="b">{li}</ul></div><div class="vis">{s["v"]}</div></div></section>')
-    slides.append('<section class="slide" aria-label="Why Texas Pro Fleet"><div class="anim" style="max-width:1300px;margin:0 auto;width:100%"><p class="k">Why Texas Pro Fleet</p>'
+        slides.append(f'<section class="slide" aria-label="Step {n}: {s["t"]}"><div class="split"><div class="anim"><div class="num" aria-hidden="true">0{n}</div><p class="k">How &middot; {s["k"]} of 6</p><h2>{s["t"]}</h2><p class="sub">{s["s"]}</p><p class="t">{s["p"]}</p><ul class="b">{li}</ul></div><div class="vis">{s["v"]}</div></div></section>')
+    slides.append('<section class="slide" aria-label="Why Texas Pro Fleet">'+bg(U('1521790797524-b2497295b8a0'))+'<div class="anim" style="max-width:1300px;margin:0 auto;width:100%"><p class="k">Why Texas Pro Fleet</p>'
                   '<h2 class="big" style="font-size:clamp(2.2rem,min(5.4vw,10vh),4.8rem);max-width:20ch">The plan comes first. <em>The sale comes second.</em></h2>'
                   '<div class="why"><div><i>Strategy first</i><b>A plan before a purchase</b><span>The Fleet Forecast is free, and the full report tells you what to do whether or not you buy from us.</span></div>'
                   '<div><i>Buying power</i><b>Nine dealerships and a nationwide network</b><span>Company-owned dealerships plus hundreds of dealers in our fleet network, so any make or model is sourced at fleet pricing.</span></div>'
                   '<div><i>Built for Texas business</i><b>We work with business owners</b><span>Years of helping business owners with the right financial tools, from leasing structure to buying and selling a company.</span></div>'
                   '<div><i>A person, not a portal</i><b>Reviewed before you see it</b><span>Every report is reviewed by Luke, then shared privately by PIN-protected link or in your My Fleet portal.</span></div></div></div></section>')
     path = ''.join(f'<li>{s["t"]}</li>' for s in STEPS)
-    slides.append('<section class="slide" aria-label="Get started"><div class="end"><div class="anim"><p class="k">Ready when you are</p>'
+    slides.append('<section class="slide" aria-label="Get started">'+bg(U('1746311528667-1038fe0c8c46'),'bgi--c')+'<div class="end"><div class="anim"><p class="k">Ready when you are</p>'
                   '<h2 style="font-size:clamp(2.2rem,min(6vw,10vh),5rem)">Start with <em>one vehicle</em>.</h2>'
                   '<p class="lede">The Fleet Forecast is free, takes about two minutes and carries no obligation.</p>'
                   f'<ol class="path" style="text-align:left">{path}</ol>'
