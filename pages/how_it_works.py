@@ -114,6 +114,16 @@ ul.b{list-style:none;padding:0;display:grid;gap:clamp(8px,1.6vh,14px)}ul.b li{di
 .vis .hv__bar b{font-size:1.05em}
 .hv__bars i{height:calc(.9em + 2px)}.hv__f{min-height:3.4em}.c b{font-size:2.4em}
 .lede{color:#C9D2D9;font-size:clamp(1.1rem,2.8vh,1.6rem);line-height:1.5;max-width:40ch;margin-top:clamp(16px,3vh,30px)}
+.big{font-family:var(--wide);font-weight:500;letter-spacing:-.045em;line-height:.98;font-variation-settings:"wdth" 112;font-size:clamp(2.4rem,min(7vw,13vh),6.4rem);max-width:15ch}
+.big em{font-style:normal;color:var(--amber-2)}
+.pain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vh,18px);margin-top:clamp(16px,3vh,32px);max-width:1000px}
+.pain div{border-left:3px solid var(--amber);padding:4px 0 4px 16px;font-size:clamp(.92rem,2.1vh,1.15rem);line-height:1.35;color:#E6ECF0}.pain b{display:block;color:#fff;margin-bottom:2px}
+.cost{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vh,18px);margin-top:clamp(16px,3vh,30px)}
+.cost div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:clamp(12px,2.4vh,22px)}.cost b{display:block;font-size:clamp(1.05rem,2.5vh,1.4rem);margin-bottom:4px}.cost span{color:#C9D2D9;font-size:clamp(.9rem,2vh,1.1rem);line-height:1.4}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vh,22px);margin-top:clamp(16px,3.4vh,34px)}
+.why div{background:#fff;color:var(--navy);border-radius:20px;padding:clamp(14px,2.8vh,26px)}.why b{display:block;font-size:clamp(1.05rem,2.6vh,1.45rem);margin-bottom:6px}.why span{color:#3E4A55;font-size:clamp(.92rem,2.1vh,1.12rem);line-height:1.45}.why i{display:block;font-style:normal;color:var(--amber-deep);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+.note{margin-top:clamp(12px,2.4vh,22px);color:#9FB0BC;font-size:.84rem}
+@media(max-width:860px){.pain,.cost,.why{grid-template-columns:1fr}.big{max-width:none}}
 .hint{margin-top:clamp(22px,5vh,48px);color:#9FB0BC;font-size:.9rem;letter-spacing:.06em}
 .hint kbd{font:inherit;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:2px 8px;margin:0 3px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 30px;border-radius:999px;border:0;font:inherit;font-weight:700;font-size:1.02rem;text-decoration:none;cursor:pointer;background:var(--amber);color:#0E1B25;transition:background .25s,transform .25s}
@@ -180,9 +190,32 @@ def page(ns):
              '<p class="hint">Use <kbd>&rarr;</kbd> <kbd>&larr;</kbd> or swipe &nbsp;&middot;&nbsp; <kbd>F</kbd> for full screen</p>'
              '<div class="acts"><button class="btn" type="button" onclick="document.getElementById(\'next\').click()">Start <span aria-hidden="true">&rarr;</span></button></div></div></div></section>')
     slides.append(title)
+    slides.append('<section class="slide" aria-label="The problem"><div class="anim" style="max-width:1300px;margin:0 auto;width:100%"><p class="k">The problem</p>'
+                  '<h2 class="big" style="margin-top:18px;font-size:clamp(2.2rem,min(5.2vw,9.6vh),5.2rem);max-width:19ch">Most fleets are replaced <em>when something breaks</em>, not when the numbers say so.</h2>'
+                  '<div class="pain"><div><b>No one is watching the numbers</b>What each vehicle is worth, what is owed and when warranty ends live in different places, if they are tracked at all.</div>'
+                  '<div><b>Decisions get made in a hurry</b>A repair bill or a new job forces a purchase on someone else&rsquo;s timeline.</div>'
+                  '<div><b>Equity quietly disappears</b>Vehicles are kept past the point where they are worth more than they cost to hold.</div>'
+                  '<div><b>Dealers sell, they don&rsquo;t plan</b>Most conversations are about one vehicle today, not your whole fleet over three years.</div></div></div></section>')
+    slides.append('<section class="slide" aria-label="What it costs"><div class="split"><div class="anim"><p class="k">The cost of waiting</p>'
+                  '<h2 class="big" style="font-size:clamp(2.2rem,min(5.6vw,11vh),5rem)">What guessing <em>can cost</em> you.</h2>'
+                  '<p class="t" style="margin-top:18px">None of these show up on a single invoice. They show up as money you did not have when you needed it.</p>'
+                  '<ul class="b"><li>Equity lost by holding a vehicle too long</li><li>Repair bills just after warranty ends</li><li>Capital needed all at once, on short notice</li><li>Downtime when a work truck fails on the job</li></ul></div>'
+                  '<div class="vis"><div class="hv"><div class="hv__bar"><b>One truck, two timelines</b><em>Hypothetical example</em></div>'
+                  '<div class="hv__t"><span>Plan it</span><span>Equity</span><span></span></div>'
+                  '<div class="hv__t"><span>Replace at month 12</span><b class="up">+$8,000</b><i></i></div>'
+                  '<div class="hv__t"><span>Hold 24 more months</span><b class="dn">+$1,000</b><i></i></div>'
+                  '<div class="hv__t"><span>Repair bills after warranty</span><b class="dn">&minus;$3,500</b><i></i></div>'
+                  '<div class="hv__t"><span>Gap on one vehicle</span><b class="dn">~$10,500</b><i></i></div>'
+                  '<p class="hv__fine">Illustrative numbers only. Actual values, balances and repair costs vary by vehicle. Multiply by every vehicle in your fleet.</p></div></div></div></section>')
     for n, s in enumerate(STEPS, 1):
         li = ''.join(f'<li>{x}</li>' for x in s['b'])
         slides.append(f'<section class="slide" aria-label="Step {n}: {s["t"]}"><div class="split"><div class="anim"><div class="num" aria-hidden="true">0{n}</div><p class="k">{s["k"]} of 6</p><h2>{s["t"]}</h2><p class="sub">{s["s"]}</p><p class="t">{s["p"]}</p><ul class="b">{li}</ul></div><div class="vis">{s["v"]}</div></div></section>')
+    slides.append('<section class="slide" aria-label="Why Texas Pro Fleet"><div class="anim" style="max-width:1300px;margin:0 auto;width:100%"><p class="k">Why Texas Pro Fleet</p>'
+                  '<h2 class="big" style="font-size:clamp(2.2rem,min(5.4vw,10vh),4.8rem);max-width:20ch">The plan comes first. <em>The sale comes second.</em></h2>'
+                  '<div class="why"><div><i>Strategy first</i><b>A plan before a purchase</b><span>The Fleet Forecast is free, and the full report tells you what to do whether or not you buy from us.</span></div>'
+                  '<div><i>Buying power</i><b>Nine dealerships and a nationwide network</b><span>Company-owned dealerships plus hundreds of dealers in our fleet network, so any make or model is sourced at fleet pricing.</span></div>'
+                  '<div><i>Built for Texas business</i><b>We work with business owners</b><span>Years of helping business owners with the right financial tools, from leasing structure to buying and selling a company.</span></div>'
+                  '<div><i>A person, not a portal</i><b>Reviewed before you see it</b><span>Every report is reviewed by Luke, then shared privately by PIN-protected link or in your My Fleet portal.</span></div></div></div></section>')
     path = ''.join(f'<li>{s["t"]}</li>' for s in STEPS)
     slides.append('<section class="slide" aria-label="Get started"><div class="end"><div class="anim"><p class="k">Ready when you are</p>'
                   '<h2 style="font-size:clamp(2.2rem,min(6vw,10vh),5rem)">Start with <em>one vehicle</em>.</h2>'
