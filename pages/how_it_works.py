@@ -1,6 +1,6 @@
-"""How it works: a presenter-style walkthrough of the Fleet Evaluation & Strategy Report program.
-Luke can click through it on a call; the six steps double as the storyboard for the explainer video.
-Pure HTML/CSS/JS (no scroll dependence: embeds are full-height iframes, so the walkthrough is click/keyboard driven)."""
+"""How it works: a full-viewport, presentation-style deck for the Fleet Evaluation & Strategy Report program.
+Luke clicks (or uses arrow keys / swipe) through a title slide, six steps and a closing slide; the same story is the
+storyboard for the explainer video. Standalone page: no site header/footer, 100% of the viewport per slide."""
 
 STEPS = [
  dict(k='Step 1', t='Tell us about one vehicle', s='About two minutes. Estimates are fine.',
@@ -48,38 +48,7 @@ STEPS = [
         <div class="hv__btn">Open the full report</div></div>'''),
 ]
 
-CSS = r'''
-.hw{padding:clamp(56px,9vh,110px) 0}
-.hw__top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:clamp(26px,4vw,48px)}
-.hw__stage{display:grid;grid-template-columns:minmax(220px,3fr) minmax(0,9fr);gap:clamp(18px,3vw,44px);align-items:start}
-.hw__nav{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.hw__nav button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#C9D2D9;font:inherit;font-size:.95rem;line-height:1.25;cursor:pointer;transition:background .25s,border-color .25s,color .25s,transform .25s}
-.hw__nav button:hover{background:rgba(255,255,255,.09);color:#fff}
-.hw__nav button b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.82rem;background:rgba(255,255,255,.1);color:#fff;transition:background .25s,color .25s}
-.hw__nav button[aria-current=step]{background:#fff;color:var(--navy);border-color:#fff;transform:translateX(4px)}
-.hw__nav button[aria-current=step] b{background:var(--amber);color:#0E1B25}
-.hw__nav button:focus-visible,.hw__ctl button:focus-visible{outline:2px solid var(--amber-2);outline-offset:3px}
-.hw__panel{background:#fff;color:var(--navy);border-radius:26px;padding:clamp(22px,3vw,44px);box-shadow:0 50px 90px -50px rgba(0,0,0,.6);min-height:430px;position:relative;overflow:hidden}
-.hw__s{display:none;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,3.4vw,52px);align-items:center}
-.hw__s.is-on{display:grid}
-.hw__s .k{color:var(--amber-deep)}
-.hw__s h3{font-family:var(--wide);font-weight:500;font-size:clamp(1.55rem,2.6vw,2.3rem);line-height:1.05;letter-spacing:-.03em;font-variation-settings:"wdth" 108;margin:12px 0 6px}
-.hw__s .sub{color:var(--amber-deep);font-weight:600;font-size:1rem;margin:0 0 14px}
-.hw__s p.t{color:#3E4A55;line-height:1.6;font-size:1.02rem;margin:0 0 18px;max-width:52ch}
-.hw__s ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.hw__s li{display:flex;gap:10px;align-items:center;font-weight:500;font-size:.98rem}
-.hw__s li::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);background:var(--amber)}
-.hw__s.is-on .hw__txt>*{animation:hwIn .6s var(--ease) both}
-.hw__s.is-on .hw__txt>*:nth-child(2){animation-delay:.06s}.hw__s.is-on .hw__txt>*:nth-child(3){animation-delay:.12s}.hw__s.is-on .hw__txt>*:nth-child(4){animation-delay:.18s}.hw__s.is-on .hw__txt>*:nth-child(5){animation-delay:.24s}
-@keyframes hwIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes hwPop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
-.hw__s.is-on .hv{animation:hwPop .7s var(--ease) both}
-.hw__ctl{display:flex;align-items:center;gap:14px;margin-top:clamp(18px,2.4vw,28px);flex-wrap:wrap}
-.hw__ctl button{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:background .25s,color .25s}
-.hw__ctl button:hover{background:#fff;color:var(--navy)}
-.hw__ctl .hw__next{background:var(--amber);border-color:var(--amber);color:#0E1B25}.hw__ctl .hw__next:hover{background:var(--amber-2);color:#0E1B25}
-.hw__prog{flex:1;min-width:140px;height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}.hw__prog i{display:block;height:100%;width:0;background:var(--amber-2);transition:width .5s var(--ease)}
-.hw__cnt{font-size:.85rem;color:#C9D2D9;letter-spacing:.08em;text-transform:uppercase}
+MOCK = r'''
 /* mock cards */
 .hv{background:var(--ivory);border:1px solid var(--stone);border-radius:20px;padding:18px;box-shadow:0 30px 50px -36px rgba(20,39,53,.45);font-size:.9rem}
 .hv__bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.hv__bar b{font-size:.98rem}
@@ -114,104 +83,149 @@ CSS = r'''
 .hv__row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--stone);border-radius:12px;padding:10px 12px;margin-bottom:8px}.hv__row>div{flex:1;min-width:0}.hv__row b{display:block}.hv__row small{color:var(--slate)}
 .hv__row em{font-style:normal;font-size:.72rem;font-weight:700;border-radius:99px;padding:5px 10px;background:#F4DDD6;color:#A5452E}.hv__row em.m{background:#F7EBCF;color:#8E6626}.hv__row em.k{background:#E3EFE6;color:#2F6B45}
 .dot{flex:none;width:10px;height:10px;border-radius:50%;background:#A5452E}.dot--m{background:#B8873B}.dot--k{background:#2F6B45}
-/* path + proof */
-.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);counter-reset:p;margin-top:clamp(28px,4vw,48px)}
-.path li{list-style:none;counter-increment:p;background:var(--paper);border:1px solid var(--stone);border-radius:20px;padding:24px;position:relative}
-.path li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:600;margin-bottom:14px}
-.path b{display:block;font-size:1.08rem;margin-bottom:6px}.path span{color:#3E4A55;line-height:1.5;font-size:.96rem}
-.assure{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:clamp(26px,4vw,44px)}
-.assure div{border-top:2px solid var(--amber);padding-top:16px}.assure b{display:block;font-size:1.05rem;margin-bottom:6px}.assure p{margin:0;color:#3E4A55;line-height:1.5;font-size:.95rem}
-@media(max-width:980px){.hw__stage{grid-template-columns:1fr}.hw__nav{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}.hw__nav::-webkit-scrollbar{display:none}.hw__nav li{flex:none}.hw__nav button{width:auto;white-space:nowrap;padding:10px 14px}.hw__nav button span{display:none}.hw__nav button[aria-current=step] span{display:inline}.hw__nav button[aria-current=step]{transform:none}.path{grid-template-columns:1fr 1fr}.assure{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.hw__s{grid-template-columns:1fr}.hw__panel{padding:20px 16px;min-height:0}.hv__k{grid-template-columns:repeat(2,1fr)}.hv__c{grid-template-columns:repeat(2,1fr)}.hv__t{grid-template-columns:minmax(0,1fr) 62px 62px;font-size:.82rem}.path,.assure{grid-template-columns:1fr}.hw__ctl .hw__play{display:none}}
-@media(prefers-reduced-motion:reduce){.hw__s.is-on .hw__txt>*,.hw__s.is-on .hv,.is-on .c,.is-on .hv__t,.is-on .hv__n li{animation:none!important;opacity:1}.is-on .ty{animation:none!important;width:auto;border-color:transparent}.is-on .hv__bars i::after{animation:none!important;width:var(--w)}.is-on .hv__cal i{animation:none!important;width:var(--w)}.hv__ph i::after{animation:none}}
 '''
 
-JS = r'''
+DECK_CSS = r"""
+*{box-sizing:border-box;margin:0}
+:root{--navy:#142735;--navy-2:#1B3344;--navy-3:#24425A;--ivory:#F7F5EF;--sand:#EFEBE1;--stone:#E3DDD0;--slate:#55606B;--amber:#B8873B;--amber-2:#D6AD68;--amber-deep:#8E6626;--ease:cubic-bezier(.2,.7,.2,1);--wide:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{height:100%;overflow:hidden;background:var(--navy);color:#fff;font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.deck{position:fixed;inset:0;height:100vh;height:100dvh;width:100vw;overflow:hidden;background:radial-gradient(1200px 700px at 85% 10%,rgba(184,135,59,.22),transparent 60%),radial-gradient(900px 600px at 0% 100%,rgba(36,66,90,.9),transparent 60%),var(--navy)}
+.top{position:absolute;z-index:5;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:clamp(14px,2.2vh,26px) clamp(18px,3.4vw,52px)}
+.top img{height:clamp(28px,4.4vh,44px);display:block}
+.top__r{display:flex;gap:10px;align-items:center}
+.ib{min-height:42px;min-width:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-weight:600;font-size:.86rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background .25s,color .25s}
+.ib:hover{background:#fff;color:var(--navy)}
+.ib:focus-visible,.nav button:focus-visible,.dots button:focus-visible,.btn:focus-visible{outline:2px solid var(--amber-2);outline-offset:3px}
+.slide{position:absolute;inset:0;display:grid;align-items:center;padding:clamp(76px,11vh,120px) clamp(22px,6vw,110px) clamp(84px,12vh,120px);opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .55s var(--ease),transform .55s var(--ease),visibility 0s .55s}
+.slide.is-prev{transform:translateX(-40px)}
+.slide.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,110px);align-items:center;width:100%;max-width:1500px;margin:0 auto}
+.k{display:inline-flex;align-items:center;gap:12px;font-size:clamp(.78rem,1.3vh + .3vw,.98rem);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber-2)}
+.k::before{content:"";width:10px;height:10px;transform:rotate(45deg);background:var(--amber)}
+.num{font-family:var(--wide);font-weight:300;font-size:clamp(5rem,20vh,11rem);line-height:.8;letter-spacing:-.06em;color:rgba(255,255,255,.07);font-variation-settings:"wdth" 120;margin-bottom:.12em}
+h1,h2{font-family:var(--wide);font-weight:500;letter-spacing:-.04em;line-height:1;font-variation-settings:"wdth" 110}
+h1{font-size:clamp(2.6rem,min(7.4vw,12vh),6.6rem)}h2{font-size:clamp(2rem,min(4.4vw,8vh),4rem);margin:14px 0 10px}
+h1 em,h2 em{font-style:normal;color:var(--amber-2)}
+.sub{color:var(--amber-2);font-weight:600;font-size:clamp(1.05rem,2.4vh,1.4rem);margin-bottom:16px}
+.t{color:#C9D2D9;line-height:1.55;font-size:clamp(1rem,2.4vh,1.35rem);max-width:46ch;margin-bottom:clamp(14px,3vh,28px)}
+ul.b{list-style:none;padding:0;display:grid;gap:clamp(8px,1.6vh,14px)}ul.b li{display:flex;gap:12px;align-items:center;font-weight:500;font-size:clamp(1rem,2.3vh,1.3rem)}ul.b li::before{content:"";flex:none;width:10px;height:10px;transform:rotate(45deg);background:var(--amber)}
+.vis{display:grid;place-items:center;min-width:0}
+.vis .hv{width:100%;max-width:640px;font-size:clamp(.92rem,2.3vh,1.2rem);padding:clamp(16px,3vh,28px);border-radius:26px;color:var(--navy)}
+.vis .hv__bar b{font-size:1.05em}
+.hv__bars i{height:calc(.9em + 2px)}.hv__f{min-height:3.4em}.c b{font-size:2.4em}
+.lede{color:#C9D2D9;font-size:clamp(1.1rem,2.8vh,1.6rem);line-height:1.5;max-width:40ch;margin-top:clamp(16px,3vh,30px)}
+.hint{margin-top:clamp(22px,5vh,48px);color:#9FB0BC;font-size:.9rem;letter-spacing:.06em}
+.hint kbd{font:inherit;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:2px 8px;margin:0 3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 30px;border-radius:999px;border:0;font:inherit;font-weight:700;font-size:1.02rem;text-decoration:none;cursor:pointer;background:var(--amber);color:#0E1B25;transition:background .25s,transform .25s}
+.btn:hover{background:var(--amber-2);transform:translateY(-2px)}.btn--ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}.btn--ghost:hover{background:#fff;color:var(--navy)}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(20px,4vh,38px)}
+.path{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,20px);margin-top:clamp(18px,4vh,40px);list-style:none;padding:0;counter-reset:p}
+.path li{counter-increment:p;border-top:2px solid var(--amber);padding-top:12px;font-size:clamp(.9rem,2vh,1.1rem);color:#DCE3E8}.path li::before{content:counter(p,decimal-leading-zero);display:block;color:var(--amber-2);font-weight:700;font-size:.8rem;letter-spacing:.14em;margin-bottom:4px}
+.end{text-align:center;display:grid;justify-items:center;max-width:900px;margin:0 auto}
+.end .lede{margin-left:auto;margin-right:auto}.end .acts{justify-content:center}
+.bar{position:absolute;z-index:5;left:0;right:0;bottom:0;display:flex;align-items:center;gap:clamp(12px,2vw,28px);padding:clamp(12px,2.2vh,24px) clamp(18px,3.4vw,52px)}
+.prog{flex:1;height:4px;background:rgba(255,255,255,.16);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--amber-2);transition:width .55s var(--ease)}
+.dots{display:flex;gap:8px}.dots button{width:12px;height:12px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:transparent;cursor:pointer;transition:background .25s,transform .25s}.dots button[aria-current=step]{background:var(--amber-2);border-color:var(--amber-2);transform:scale(1.25)}
+.cnt{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#9FB0BC;min-width:5.2em;text-align:right}
+.nav{display:flex;gap:8px}.nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:1.2rem;cursor:pointer;transition:background .25s,color .25s}.nav button:hover{background:#fff;color:var(--navy)}.nav button:disabled{opacity:.3;pointer-events:none}
+.slide.is-on .anim>*{animation:dIn .7s var(--ease) both}.slide.is-on .anim>*:nth-child(2){animation-delay:.07s}.slide.is-on .anim>*:nth-child(3){animation-delay:.14s}.slide.is-on .anim>*:nth-child(4){animation-delay:.21s}.slide.is-on .anim>*:nth-child(5){animation-delay:.28s}.slide.is-on .anim>*:nth-child(6){animation-delay:.35s}
+@keyframes dIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes hwIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes hwPop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.slide.is-on .hv{animation:hwPop .8s var(--ease) .15s both}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:18px;align-content:center}.slide{padding:68px 18px 118px;align-items:start;overflow:auto}.bar{background:linear-gradient(0deg,var(--navy) 62%,rgba(20,39,53,0));padding-top:28px}.num{display:none}.t{margin-bottom:12px}.vis .hv{max-width:none;font-size:.88rem;padding:14px}.dots{display:none}.hv__k,.hv__c{grid-template-columns:repeat(2,1fr)}.hv__t{grid-template-columns:minmax(0,1fr) 62px 62px}.path{grid-template-columns:1fr}.top .ib span{display:none}}
+@media(max-height:560px) and (min-width:861px){.vis .hv{font-size:.8rem}.t{font-size:.95rem}.num{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.is-on .ty{width:auto;border-color:transparent}.is-on .hv__bars i::after,.is-on .hv__cal i{width:var(--w)}.is-on .hv__n li{opacity:1}}
+"""
+
+DECK_JS = r"""
 (() => {
-  const root = document.getElementById('present'); if (!root) return;
-  const slides = [...root.querySelectorAll('.hw__s')], btns = [...root.querySelectorAll('.hw__nav button')];
-  const prog = root.querySelector('.hw__prog i'), cnt = root.querySelector('.hw__cnt'), play = root.querySelector('.hw__play');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i = 0, timer = null;
-  const toParentEv = (event, detail) => { try { if (window.self !== window.top) parent.postMessage({ type: 'lp-event', event, detail: Object.assign({ page: 'how-it-works' }, detail || {}) }, '*'); } catch (e) {} };
-  function go(n, user) {
-    i = (n + slides.length) % slides.length;
-    slides.forEach((s, k) => { const on = k === i; s.classList.toggle('is-on', on); s.hidden = !on; });
-    btns.forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-    prog.style.width = ((i + 1) / slides.length * 100) + '%'; cnt.textContent = 'Step ' + (i + 1) + ' of ' + slides.length;
-    if (user) { stop(); toParentEv('how_step', { step: i + 1 }); }
+  const slides=[...document.querySelectorAll('.slide')], dots=[...document.querySelectorAll('.dots button')];
+  const prog=document.querySelector('.prog i'), cnt=document.querySelector('.cnt'), prev=document.getElementById('prev'), next=document.getElementById('next');
+  const inFrame=window.self!==window.top; let i=0;
+  const toParent=m=>{try{if(inFrame)parent.postMessage(m,'*')}catch(e){}};
+  const track=(event,detail)=>toParent({type:'lp-event',event,detail:Object.assign({page:'how-it-works'},detail||{})});
+  function show(n,user){
+    n=Math.max(0,Math.min(slides.length-1,n)); if(n===i&&slides[i].classList.contains('is-on'))return;
+    slides.forEach((s,k)=>{s.classList.toggle('is-on',k===n);s.classList.toggle('is-prev',k<n);s.setAttribute('aria-hidden',k===n?'false':'true');s.inert=k!==n});
+    dots.forEach((d,k)=>k===n?d.setAttribute('aria-current','step'):d.removeAttribute('aria-current'));
+    i=n; prog.style.width=((i+1)/slides.length*100)+'%'; cnt.textContent=(i+1)+' / '+slides.length;
+    prev.disabled=i===0; next.disabled=i===slides.length-1; if(user)track('how_slide',{slide:i+1});
   }
-  function stop() { if (timer) { clearInterval(timer); timer = null; } play.textContent = 'Auto-play'; play.setAttribute('aria-pressed', 'false'); }
-  function start() { stop(); play.textContent = 'Pause'; play.setAttribute('aria-pressed', 'true'); timer = setInterval(() => { if (i >= slides.length - 1) { stop(); return; } go(i + 1, false); }, 8000); toParentEv('how_autoplay'); }
-  btns.forEach((b, k) => b.addEventListener('click', () => go(k, true)));
-  root.querySelector('.hw__next').addEventListener('click', () => go(i + 1, true));
-  root.querySelector('.hw__prev').addEventListener('click', () => go(i - 1, true));
-  play.addEventListener('click', () => timer ? stop() : start());
-  root.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowDown' && e.target.closest('.hw__nav') ) { e.preventDefault(); go(i + 1, true); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' && e.target.closest('.hw__nav')) { e.preventDefault(); go(i - 1, true); } });
-  document.addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return; if (e.key === 'ArrowRight') go(i + 1, true); else if (e.key === 'ArrowLeft') go(i - 1, true); });
-  go(0, false);
+  next.onclick=()=>show(i+1,true); prev.onclick=()=>show(i-1,true); dots.forEach((d,k)=>d.onclick=()=>show(k,true));
+  document.addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)&&!(e.target.closest&&e.target.closest('a,button')&&(e.key===' '||e.key==='Enter'))){e.preventDefault();show(i+1,true)}
+    else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(i-1,true)}
+    else if(e.key==='Home')show(0,true); else if(e.key==='End')show(slides.length-1,true);
+    else if(e.key==='f'||e.key==='F')fs();
+  });
+  let x0=null,y0=null; document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  document.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)show(i+(dx<0?1:-1),true)},{passive:true});
+  let wl=0; document.addEventListener('wheel',e=>{const now=Date.now(); if(now-wl<900||Math.abs(e.deltaY)<30)return; if(e.target.closest&&e.target.closest('.slide')&&e.target.closest('.slide').scrollHeight>e.target.closest('.slide').clientHeight+4)return; wl=now; show(i+(e.deltaY>0?1:-1),true)},{passive:true});
+  function fs(){const d=document.documentElement;try{document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen&&d.requestFullscreen())}catch(e){}}
+  const fb=document.getElementById('fs'); if(fb){ if(!document.documentElement.requestFullscreen) fb.hidden=true; else fb.onclick=fs; }
+  document.addEventListener('click',e=>{const a=e.target.closest('a[data-nav]'); if(!a)return; e.preventDefault(); const h=a.getAttribute('href'); track('cta_click',{label:a.dataset.cta||h}); const [pq,hash]=h.split('#'); const dest=hash?pq+'?go='+encodeURIComponent(hash):pq; if(inFrame)toParent({type:'lp-nav',path:dest}); else location.href=dest;});
+  toParent({type:'site-hello',page:'how-it-works'});
+  show(0,false); document.body.focus();
 })();
-'''
+"""
 
 def page(ns):
-    WIX, faqs_html, related, REP_FAQ = ns['WIX'], ns['faqs_html'], ns['related'], ns['REP_FAQ']
-    nav = ''.join(f'<li><button type="button" aria-label="Step {n+1}: {s["t"]}"><b>{n+1}</b><span>{s["t"]}</span></button></li>' for n, s in enumerate(STEPS))
-    slides = ''.join(
-        f'<article class="hw__s" aria-live="polite" hidden><div class="hw__txt"><p class="k">{s["k"]} of 6</p><h3>{s["t"]}</h3><p class="sub">{s["s"]}</p><p class="t">{s["p"]}</p><ul>{"".join(f"<li>{x}</li>" for x in s["b"])}</ul></div>{s["v"]}</article>'
-        for s in STEPS)
-    glance = ''.join(f'<li class="rv"><b>{s["t"]}</b><span>{s["s"]}</span></li>' for s in STEPS)
-    body = f'''
-<section class="sec sup on-dark hw" id="present"><div class="wrap">
-  <div class="hw__top"><div><p class="k rv">The program, step by step</p><h2 class="h2 rv">From one vehicle to a <em>36-month plan</em>.</h2></div>
-  <p class="lede rv" style="max-width:44ch">Click through the six steps, use the arrow keys, or press Auto-play.</p></div>
-  <div class="hw__stage">
-    <ol class="hw__nav" role="list">{nav}</ol>
-    <div><div class="hw__panel">{slides}</div>
-      <div class="hw__ctl"><button type="button" class="hw__prev">&larr; Back</button><button type="button" class="hw__next">Next step &rarr;</button><button type="button" class="hw__play" aria-pressed="false">Auto-play</button><span class="hw__prog" aria-hidden="true"><i></i></span><span class="hw__cnt" aria-live="polite">Step 1 of 6</span></div></div>
-  </div>
-</div></section>
-
-<section class="sec" id="path"><div class="wrap">
-  <header class="sec__head"><div><p class="k rv">The whole path</p><h2 class="h2 rv">Six steps, <em>no surprises</em>.</h2></div>
-  <p class="lede rv">Start with a free snapshot. Go deeper only when it makes sense for your business.</p></header>
-  <ol class="path" style="padding:0">{glance}</ol>
-  <div class="assure">
-    <div class="rv"><b>Free to start</b><p>The Fleet Forecast is complimentary, with no obligation.</p></div>
-    <div class="rv"><b>Estimates welcome</b><p>You don&rsquo;t need perfect numbers to begin.</p></div>
-    <div class="rv"><b>Reviewed before you see it</b><p>Every report is reviewed by Luke before it is shared with you.</p></div>
-    <div class="rv"><b>Private by design</b><p>Shared by private link with a PIN, or in your My Fleet portal.</p></div>
-  </div>
-</div></section>
-
-<!--FORECAST-->
-
-<section class="sec sup on-dark" id="sample"><div class="wrap split2">
-  <div><p class="k rv">Interactive sample</p><h2 class="h2 rv">See a <em>finished report</em>.</h2>
-  <p class="lede rv" style="margin-top:16px">Explore a full sample for a fictional 12-vehicle roofing company. Sort the fleet, run the forecast scenarios and compare keeping a truck against replacing it.</p>
-  <div class="actions rv" style="margin-top:26px"><a class="btn btn--gold" href="#sample" data-report>Open the sample report <i class="btn__d"></i></a></div></div>
-  <button class="pvcard rv" type="button" data-report aria-label="Open the interactive sample report">
-    <span class="pvcard__top"><b>Lone Star Roofing Co. &middot; Fleet report</b><em>Sample</em></span>
-    <span class="pvcard__k"><span><small>Vehicles</small><b>12</b></span><span><small>Fleet value</small><b>$720K</b></span><span><small>Balances</small><b>$605K</b></span><span><small>Net equity</small><b class="up">+$115K</b></span></span>
-    <span class="pvcard__mix"><i style="flex:7" class="pv-k"></i><i style="flex:3" class="pv-m"></i><i style="flex:2" class="pv-r"></i><i style="flex:2" class="pv-a"></i></span>
-    <span class="pvcard__leg"><span>Keep 7</span><span>Monitor 3</span><span>Replace 2</span><span>Add 2</span></span>
-    <span class="pvcard__go">Open the interactive report &rarr;</span>
-  </button>
-</div></section>
-
-<section class="sec" id="faq"><div class="wrap faqw">
-  <div><p class="k rv">Questions</p><h2 class="h2 rv">The program, <em>answered</em>.</h2></div>
-  <div class="acc">{faqs_html(REP_FAQ)}</div>
-</div></section>
-''' + related(['reports', 'strategy', 'leasing', 'contact'])
+    WIX = ns['WIX']
+    LOGO_IMG = 'https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_800,h_260,al_c,q_90/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png'
+    slides, dots = [], []
+    title = ('<section class="slide" aria-label="Introduction"><div class="end"><div class="anim"><p class="k">Texas Pro Fleet</p>'
+             '<h1 style="margin-top:20px">Your fleet, <em>planned</em><br>36 months ahead.</h1>'
+             '<p class="lede">How the Fleet Evaluation &amp; Strategy Report works, in six steps.</p>'
+             '<p class="hint">Use <kbd>&rarr;</kbd> <kbd>&larr;</kbd> or swipe &nbsp;&middot;&nbsp; <kbd>F</kbd> for full screen</p>'
+             '<div class="acts"><button class="btn" type="button" onclick="document.getElementById(\'next\').click()">Start <span aria-hidden="true">&rarr;</span></button></div></div></div></section>')
+    slides.append(title)
+    for n, s in enumerate(STEPS, 1):
+        li = ''.join(f'<li>{x}</li>' for x in s['b'])
+        slides.append(f'<section class="slide" aria-label="Step {n}: {s["t"]}"><div class="split"><div class="anim"><div class="num" aria-hidden="true">0{n}</div><p class="k">{s["k"]} of 6</p><h2>{s["t"]}</h2><p class="sub">{s["s"]}</p><p class="t">{s["p"]}</p><ul class="b">{li}</ul></div><div class="vis">{s["v"]}</div></div></section>')
+    path = ''.join(f'<li>{s["t"]}</li>' for s in STEPS)
+    slides.append('<section class="slide" aria-label="Get started"><div class="end"><div class="anim"><p class="k">Ready when you are</p>'
+                  '<h2 style="font-size:clamp(2.2rem,min(6vw,10vh),5rem)">Start with <em>one vehicle</em>.</h2>'
+                  '<p class="lede">The Fleet Forecast is free, takes about two minutes and carries no obligation.</p>'
+                  f'<ol class="path" style="text-align:left">{path}</ol>'
+                  '<div class="acts"><a class="btn" href="/fleet-reports#forecast" data-nav data-cta="how_forecast">Get my free Fleet Forecast <span aria-hidden="true">&rarr;</span></a>'
+                  '<a class="btn btn--ghost" href="/contact" data-nav data-cta="how_call">Schedule a call</a>'
+                  '<a class="btn btn--ghost" href="/fleet-reports#sample" data-nav data-cta="how_sample">See a sample report</a></div></div></div></section>')
+    for k in range(len(slides)):
+        dots.append(f'<button type="button" aria-label="Go to slide {k+1}"></button>')
+    desc = 'See how Texas Pro Fleet works: a free Fleet Forecast, a phone walkthrough, then a full report with keep, monitor, replace or add calls for every vehicle.'
+    ttl = 'How the Fleet Evaluation & Strategy Report Works | Texas Pro Fleet'
+    raw = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{ttl}</title>
+<meta name="description" content="{desc}">
+<!--
+  TEXAS PRO FLEET . TexasProFleet.com . How it works (presentation deck) . /how-it-works
+  Wix Studio: an HTML embed with the ID html1, sized to the full viewport (100vw x 100vh). Paste page-code-site.js into this page's code.
+  Messages to the page: site-hello, lp-nav {{ path }}, lp-event.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..800;1,100,400&display=swap" rel="stylesheet">
+<style>{DECK_CSS}{MOCK}</style>
+</head>
+<body tabindex="-1">
+<main class="deck" id="deck">
+<div class="top"><a href="/" data-nav aria-label="Texas Pro Fleet home"><img src="{LOGO_IMG}" alt="Texas Pro Fleet"></a>
+<div class="top__r"><button class="ib" id="fs" type="button" aria-label="Toggle full screen">&#x26F6;<span>Full screen</span></button><a class="ib" href="/" data-nav aria-label="Exit to site">&times;<span>Exit</span></a></div></div>
+{''.join(slides)}
+<div class="bar"><div class="nav"><button id="prev" type="button" aria-label="Previous slide">&larr;</button><button id="next" type="button" aria-label="Next slide">&rarr;</button></div>
+<div class="prog" aria-hidden="true"><i></i></div><div class="dots">{''.join(dots)}</div><div class="cnt" aria-live="polite">1 / {len(slides)}</div></div>
+</main>
+<script>{DECK_JS}</script>
+</body>
+</html>
+"""
     return dict(
         key='how-it-works', path='/how-it-works', file='page-how-it-works.html', nav='How It Works',
-        title='How the Fleet Evaluation & Strategy Report Works | Texas Pro Fleet',
-        desc='See how Texas Pro Fleet works: a free Fleet Forecast, a phone walkthrough, then a full report with keep, monitor, replace or add calls for every vehicle.',
-        h1='How your fleet plan <em>comes together</em>.', k='How it works',
-        lede='A free Fleet Forecast from one vehicle, a walkthrough by phone, and a full Fleet Evaluation &amp; Strategy Report when you are ready. Here is every step.',
-        img=WIX('d12b1c_f08267691f9f4b85ac2652634e9881b5~mv2.png'), img_alt='Fleet Evaluation and Strategy Report on a tablet',
-        chips=[('The walkthrough', '#present'), ('The whole path', '#path'), ('Free forecast', '#forecast'), ('Sample report', '#sample')],
-        hero_cta=('Start the walkthrough', '#present'),
-        service='Fleet evaluation and strategy reports', faqs=REP_FAQ, sample=True, forecast=True,
-        body=body, css=CSS, js=JS,
-        cta_h='Rather talk it <em>through</em>?', cta_p='Schedule a short call and we&rsquo;ll walk through your vehicles together.')
+        title=ttl, desc=desc, h1='How it works', k='How it works', lede='', raw=raw,
+        img=WIX('d12b1c_f08267691f9f4b85ac2652634e9881b5~mv2.png'),
+        img_alt='Fleet Evaluation and Strategy Report', service='Fleet evaluation and strategy reports', faqs=[], body='')

@@ -454,6 +454,8 @@ JS = r'''
 
 
 def build_page(p, sample):
+    if p.get('raw'):
+        return p['raw']
     talk = '#talk' if p.get('cta_h') else '/contact'
     body = p['body']
     if p.get('forecast'):

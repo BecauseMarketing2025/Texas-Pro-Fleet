@@ -446,51 +446,6 @@
           },
           "url": "https://www.texasprofleet.com/how-it-works",
           "description": "See how Texas Pro Fleet works: a free Fleet Forecast, a phone walkthrough, then a full report with keep, monitor, replace or add calls for every vehicle."
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Is the Fleet Forecast really free?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. The complimentary Fleet Forecast is a 2–3 page snapshot of your fleet with no obligation. We walk you through it by phone."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What do I need to request one?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Start with one vehicle: the year, make and model, current mileage, miles per year and an estimated payoff. Estimates are fine. Have the VIN handy if you can."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How is the full report different?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "The full Fleet Evaluation & Strategy Report covers every vehicle in depth: equity, 12, 24 and 36-month forecasts, replacement priorities, cost per mile, warranty exposure, a 36-month calendar and an action plan."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Are the values guaranteed?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. Values and forecasts are estimates based on the information provided and current market evidence. They guide decisions; they are not promises of future value. Confirm tax and accounting questions with your CPA."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Who sees my report?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Your report is shared with you through a private link with a PIN, or in your My Fleet portal. It isn’t public."
-              }
-            }
-          ]
         }
       ]
     }
