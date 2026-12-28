@@ -25,7 +25,7 @@ Rebuilds the industry and page embeds from their sources and refreshes `docs/` a
 ## Getting changes onto the site
 
 - **Paste:** copy a file from `docs/` into the matching Wix HTML embed, and Velo files from `wix-code/` into the Code panel.
-- **Hosted (no pasting):** turn on GitHub Pages (Settings → Pages → branch `main`, folder `/docs`). Each Wix embed can then use "Website address" pointing at its file, e.g. `https://becausemarketing2025.github.io/luke-prentiss/home.html`. After that, a push updates the live site within a few minutes.
+- **Hosted (no pasting):** turn on GitHub Pages (Settings → Pages → branch `main`, folder `/docs`). Each Wix embed can then use "Website address" pointing at its file, e.g. `https://becausemarketing2025.github.io/texas-pro-fleet/home.html`. After that, a push updates the live site within a few minutes.
 
 ## Embed map
 
