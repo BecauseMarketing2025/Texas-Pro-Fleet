@@ -17,12 +17,40 @@
 import wixData from 'wix-data';
 import wixLocation from 'wix-location';
 import wixWindowFrontend from 'wix-window-frontend';
+import * as wixSeoFrontend from 'wix-seo-frontend';
 import { submitReportIntake } from 'backend/reportIntake.web';
 
 const EMBED_ID = '#html1';
 const COLLECTION = 'Leads';
 
+const HOME_SEO = {
+    title: 'Fleet Leasing & Management for Texas Businesses | Texas Pro Fleet',
+    description: 'Commercial vehicle leasing and fleet strategy for Texas businesses. Request a free Fleet Forecast and know when to keep, replace or add vehicles.',
+    url: 'https://www.texasprofleet.com/',
+    image: 'https://static.wixstatic.com/media/d12b1c_42b01c71b45d4d118ce3c7332ee3573e~mv2.png/v1/fill/w_1200,h_630,al_c,q_80/og.jpg'
+};
+
+function setHomeSeo() {
+    try {
+        wixSeoFrontend.setTitle(HOME_SEO.title);
+        wixSeoFrontend.setMetaTags([
+            { name: 'description', content: HOME_SEO.description },
+            { property: 'og:title', content: HOME_SEO.title },
+            { property: 'og:description', content: HOME_SEO.description },
+            { property: 'og:image', content: HOME_SEO.image },
+            { property: 'og:url', content: HOME_SEO.url },
+            { property: 'og:type', content: 'website' },
+            { name: 'twitter:card', content: 'summary_large_image' }
+        ]);
+        wixSeoFrontend.setStructuredData([
+            { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Texas Pro Fleet', url: HOME_SEO.url },
+            { '@context': 'https://schema.org', '@type': 'Organization', name: 'Texas Pro Fleet', url: HOME_SEO.url, telephone: '+1-713-715-4653', areaServed: 'Texas', description: HOME_SEO.description }
+        ]);
+    } catch (e) { /* SEO is best effort; never block the page */ }
+}
+
 $w.onReady(function () {
+    setHomeSeo();
     const embed = $w(EMBED_ID);
 
     embed.onMessage(async (event) => {

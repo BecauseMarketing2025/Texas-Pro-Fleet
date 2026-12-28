@@ -12,7 +12,7 @@ HOME = open(os.path.join(ROOT, 'homepage-embed.html')).read()
 INDS = [x['data'] for x in json.load(open(os.path.join(ROOT, 'industries', 'items.json')))]
 INDS.sort(key=lambda x: x.get('order', 99))
 SITE = 'https://www.texasprofleet.com'
-LOGO = 'https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png'
+LOGO = 'https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp'
 LOGO_IMG = f'{LOGO}/v1/fit/w_800,h_260,al_c,q_90/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png'
 
 BASE_CSS = SRC[SRC.index('<style>') + 7:SRC.index('</style>')]

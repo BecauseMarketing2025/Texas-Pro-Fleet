@@ -39,7 +39,7 @@ const SEO = {
                     "@id": "https://www.texasprofleet.com/#org",
                     "name": "Texas Pro Fleet",
                     "url": "https://www.texasprofleet.com/",
-                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
+                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
                     "telephone": "+1-713-715-4653",
                     "email": "luke.prentiss@dmautoleasing.com",
                     "areaServed": {
@@ -169,7 +169,7 @@ const SEO = {
                     "@id": "https://www.texasprofleet.com/#org",
                     "name": "Texas Pro Fleet",
                     "url": "https://www.texasprofleet.com/",
-                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
+                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
                     "telephone": "+1-713-715-4653",
                     "email": "luke.prentiss@dmautoleasing.com",
                     "areaServed": {
@@ -291,7 +291,7 @@ const SEO = {
                     "@id": "https://www.texasprofleet.com/#org",
                     "name": "Texas Pro Fleet",
                     "url": "https://www.texasprofleet.com/",
-                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
+                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
                     "telephone": "+1-713-715-4653",
                     "email": "luke.prentiss@dmautoleasing.com",
                     "areaServed": {
@@ -413,7 +413,7 @@ const SEO = {
                     "@id": "https://www.texasprofleet.com/#org",
                     "name": "Texas Pro Fleet",
                     "url": "https://www.texasprofleet.com/",
-                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
+                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
                     "telephone": "+1-713-715-4653",
                     "email": "luke.prentiss@dmautoleasing.com",
                     "areaServed": {
@@ -510,7 +510,7 @@ const SEO = {
                     "@id": "https://www.texasprofleet.com/#org",
                     "name": "Texas Pro Fleet",
                     "url": "https://www.texasprofleet.com/",
-                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
+                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
                     "telephone": "+1-713-715-4653",
                     "email": "luke.prentiss@dmautoleasing.com",
                     "areaServed": {
@@ -607,7 +607,7 @@ const SEO = {
                     "@id": "https://www.texasprofleet.com/#org",
                     "name": "Texas Pro Fleet",
                     "url": "https://www.texasprofleet.com/",
-                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
+                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
                     "telephone": "+1-713-715-4653",
                     "email": "luke.prentiss@dmautoleasing.com",
                     "areaServed": {
@@ -710,7 +710,7 @@ const SEO = {
         "og": {
             "title": "Privacy Policy | Texas Pro Fleet",
             "description": "How Texas Pro Fleet collects, uses and protects information from website visitors, customers and portal users.",
-            "image": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
+            "image": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
             "url": "https://www.texasprofleet.com/privacy-policy"
         },
         "ld": {
@@ -721,7 +721,7 @@ const SEO = {
                     "@id": "https://www.texasprofleet.com/#org",
                     "name": "Texas Pro Fleet",
                     "url": "https://www.texasprofleet.com/",
-                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
+                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
                     "telephone": "+1-713-715-4653",
                     "email": "luke.prentiss@dmautoleasing.com",
                     "areaServed": {
@@ -773,7 +773,7 @@ const SEO = {
         "og": {
             "title": "Terms of Use | Texas Pro Fleet",
             "description": "Terms of use for the Texas Pro Fleet website, reports and My Fleet customer portal.",
-            "image": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
+            "image": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
             "url": "https://www.texasprofleet.com/terms"
         },
         "ld": {
@@ -784,7 +784,7 @@ const SEO = {
                     "@id": "https://www.texasprofleet.com/#org",
                     "name": "Texas Pro Fleet",
                     "url": "https://www.texasprofleet.com/",
-                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
+                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
                     "telephone": "+1-713-715-4653",
                     "email": "luke.prentiss@dmautoleasing.com",
                     "areaServed": {
@@ -836,7 +836,7 @@ const SEO = {
         "og": {
             "title": "Page not found | Texas Pro Fleet",
             "description": "The page you were looking for could not be found.",
-            "image": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
+            "image": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
             "url": "https://www.texasprofleet.com/404"
         },
         "ld": {
@@ -847,7 +847,7 @@ const SEO = {
                     "@id": "https://www.texasprofleet.com/#org",
                     "name": "Texas Pro Fleet",
                     "url": "https://www.texasprofleet.com/",
-                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png",
+                    "logo": "https://static.wixstatic.com/media/d12b1c_3196120b0a99477eab868fbb16df7440~mv2.png/v1/fit/w_1920,h_1920,q_85/img.webp",
                     "telephone": "+1-713-715-4653",
                     "email": "luke.prentiss@dmautoleasing.com",
                     "areaServed": {

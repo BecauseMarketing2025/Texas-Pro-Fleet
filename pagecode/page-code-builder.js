@@ -5,6 +5,7 @@
    collaborators (Permissions.Admin) can list, read, save or share reports.
    ===================================================================== */
 import wixLocationFrontend from 'wix-location-frontend';
+import { head } from 'wix-seo-frontend';
 import { authentication, currentMember } from 'wix-members-frontend';
 import { listReports, getReport, saveReport, setStatus, regenerateShare, duplicateReport, deleteReport, decodeVins, uploadVehiclePhoto, findPhotos, matchLibrary, saveToLibrary, listQuestions, setQuestionStatus, getCrm, getAccount, saveAccount, updateAccountField, deleteAccount, addActivity, deleteActivity, getReportHistory, listPortalUsers, addPortalUser, setPortalUserStatus, removePortalUser, replyToQuestion, logMileage, deleteMileage, getMileageFor, listWarrantyTerms, saveWarrantyTerm, deleteWarrantyTerm, importWarrantyTerms, resetWarrantyTerms, addAccountVehicle, updateAccountVehicle, removeAccountVehicle } from 'backend/fleetReports.web';
 
@@ -16,6 +17,8 @@ const PORTAL_PATH = '/my-fleet';
 const API = { listReports, getReport, saveReport, setStatus, regenerateShare, duplicateReport, deleteReport, decodeVins, uploadVehiclePhoto, findPhotos, matchLibrary, saveToLibrary, listQuestions, setQuestionStatus, getCrm, getAccount, saveAccount, updateAccountField, deleteAccount, addActivity, deleteActivity, getReportHistory, listPortalUsers, addPortalUser, setPortalUserStatus, removePortalUser, replyToQuestion, logMileage, deleteMileage, getMileageFor, listWarrantyTerms, saveWarrantyTerm, deleteWarrantyTerm, importWarrantyTerms, resetWarrantyTerms, addAccountVehicle, updateAccountVehicle, removeAccountVehicle };
 
 $w.onReady(function () {
+  // Admin-only page: keep it out of search results.
+  try { head.setMetaTags([{ name: 'robots', content: 'noindex,nofollow' }]); } catch (e) { /* SEO API unavailable */ }
   const html = $w('#html1');
   // Opens another page on this site (only paths on this site, e.g. '/' for the home page).
   const goTo = path => { const p = String(path || '/'); if (p.startsWith('/') && !p.startsWith('//')) wixLocationFrontend.to(p); };
