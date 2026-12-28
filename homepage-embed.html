@@ -5618,7 +5618,7 @@ document.querySelectorAll('.rv,.ph,#eq,#steps,#sample').forEach(el => io.observe
       const bad = inputs.filter(i => !check(i)); if (bad.length) { bad[0].focus(); return; }
       const data = Object.fromEntries(new FormData(form).entries());
       const id = kind + '-' + Date.now();
-      const payload = { type: 'lp-lead', id, form: kind, data, page: 'home', ts: new Date().toISOString(), utm: Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => k.startsWith('utm_'))) };
+      const payload = { type: 'lp-lead', id, form: kind, data, hc: window.__hc ? window.__hc(form) : null, page: 'home', ts: new Date().toISOString(), utm: Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => k.startsWith('utm_'))) };
       const lab = btnLabel(), label = lab.textContent; btn.disabled = true; lab.textContent = 'Sending…';
       const finish = ok => {
         btn.disabled = false; lab.textContent = label;
@@ -5727,7 +5727,7 @@ document.querySelectorAll('.rv,.ph,#eq,#steps,#sample').forEach(el => io.observe
   function collect(){
     const g = k => form.elements[k].value.trim();
     return {
-      name: g('name'), company: g('company'), phone: g('phone'), email: g('email'), vehicleCount: g('vehicleCount'), timing: g('timing'), changing: g('changing'), website: g('website'),
+      name: g('name'), company: g('company'), phone: g('phone'), email: g('email'), vehicleCount: g('vehicleCount'), timing: g('timing'), changing: g('changing'), website: g('website'), hc: window.__hc ? window.__hc(form) : null,
       utm: Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => k.startsWith('utm_'))),
       vehicles: [...vehs.children].map(d => { const o = {}; d.querySelectorAll('[data-k]').forEach(i => { o[i.dataset.k] = i.value.trim(); }); return o; })
     };

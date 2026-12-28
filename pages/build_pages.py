@@ -435,7 +435,7 @@ JS = r'''
       btn.disabled = true; btn.querySelector('span').textContent = 'Sending…';
       if (!inFrame) { setTimeout(() => finish(true), 500); return; }
       const id = kind + '-' + Date.now(); pending[id] = finish;
-      toParent({ type: 'lp-lead', id, form: kind, data, page: PAGE.key, ts: new Date().toISOString(), utm });
+      toParent({ type: 'lp-lead', id, form: kind, data, hc: window.__hc ? window.__hc(f) : null, page: PAGE.key, ts: new Date().toISOString(), utm });
       setTimeout(() => { if (pending[id]) { delete pending[id]; finish(false); } }, 12000);
     });
   });
@@ -556,6 +556,7 @@ import wixData from 'wix-data';
 import wixLocationFrontend from 'wix-location-frontend';
 import wixSeoFrontend from 'wix-seo-frontend';
 import wixWindowFrontend from 'wix-window-frontend';
+import { submitLead } from 'backend/leadSubmit.web';
 
 const EMBED_ID = '#html1';
 const LEADS = 'Leads';
@@ -599,32 +600,16 @@ $w.onReady(function () {
                 break;
             }
             case 'lp-lead': {
-                const d = msg.data || {};
-                const item = {
-                    form: msg.form || '',
-                    name: d.name || '',
-                    company: d.company || '',
-                    phone: d.phone || '',
-                    email: d.email || '',
-                    vehicleCount: d.vehicle_count || '',
-                    timing: d.timing || '',
-                    changing: d.changing || '',
-                    preference: d.preference || (msg.form === 'equity_forecast' ? 'forecast' : 'schedule'),
-                    vehicle: d.vehicle || '',
-                    mileage: d.mileage || '',
-                    annualMiles: d.annual_miles || '',
-                    payoff: d.payoff || '',
-                    page: msg.page || seo.key,
-                    utm: JSON.stringify(msg.utm || {}),
-                    submittedAt: new Date()
-                };
+                // Checked on the server (backend/leadSubmit.web.js): human check, size caps, rate limits, then the Leads insert.
+                const d = Object.assign({}, msg.data || {});
+                if (!d.preference) d.preference = (msg.form === 'equity_forecast' ? 'forecast' : 'schedule');
                 try {
-                    await wixData.insert(LEADS, item);
-                    embed.postMessage({ type: 'lp-lead-ack', id: msg.id, ok: true });
-                    track('lead_submit', { form: item.form, page: item.page });
+                    const r = await submitLead({ form: msg.form || '', data: d, page: msg.page || seo.key, utm: msg.utm || {}, hc: msg.hc || null });
+                    embed.postMessage({ type: 'lp-lead-ack', id: msg.id, ok: !!(r && r.ok), error: r && r.error ? r.error : '' });
+                    if (r && r.ok) track('lead_submit', { form: msg.form || '', page: msg.page || seo.key });
                 } catch (err) {
-                    console.error('Lead insert failed', err);
-                    embed.postMessage({ type: 'lp-lead-ack', id: msg.id, ok: false });
+                    console.error('Lead submit failed', err);
+                    embed.postMessage({ type: 'lp-lead-ack', id: msg.id, ok: false, error: 'server' });
                 }
                 break;
             }

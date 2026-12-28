@@ -20,6 +20,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 def run(cwd, *cmd):
     r = subprocess.run([sys.executable, *cmd], cwd=os.path.join(ROOT, cwd), capture_output=True, text=True)
     if r.returncode: sys.exit(f'{cwd}: {cmd} failed\n{r.stdout}{r.stderr}')
+run('humancheck', 'build.py')   # backend/humanCheck.js + humancheck/client.generated.js
 run('industries', 'build.py')
 run('pages', 'build_pages.py')
 
@@ -46,6 +47,13 @@ for f in sorted(os.listdir(os.path.join(ROOT, 'pagecode'))):
     cp('pagecode/' + f, 'wix-code/pages/' + f)
 cp('pages/page-code-site.js', 'wix-code/pages/page-code-site.js')
 cp('industries/page-code-industries.js', 'wix-code/pages/page-code-industries.js')   # source lives next to the industries builder
+# human check: every served embed that has a form gets the question box (answers are checked on the server)
+_hc = open(os.path.join(ROOT, 'humancheck', 'client.generated.js'), encoding='utf-8').read()
+for f in sorted(os.listdir(os.path.join(ROOT, 'docs'))):
+    if not f.endswith('.html'): continue
+    fp = os.path.join(ROOT, 'docs', f); h = open(fp, encoding='utf-8').read()
+    if ('data-form=' in h or 'id="ix-form"' in h) and '</body>' in h:
+        k = h.rfind('</body>'); open(fp, 'w', encoding='utf-8').write(h[:k] + '<script>' + _hc + '</script>\n' + h[k:])
 # hosted copies are for the Wix iframes only: keep search engines from indexing them as duplicates of the real pages
 for f in os.listdir(os.path.join(ROOT, 'docs')):
     if f.endswith('.html'):

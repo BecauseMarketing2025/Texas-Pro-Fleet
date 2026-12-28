@@ -12,13 +12,14 @@
      4. Logs it on the account's activity feed and adds a Leads row (so your existing
         new-lead email automation notifies Luke).
    Uses only collections and fields that already exist: FleetReports, Accounts, AccountActivity, Leads.
-   Abuse protection: honeypot, size caps, 3 submissions per email per hour, 40 per hour site-wide.
+   Abuse protection: honeypot, human-check question (backend/humanCheck.js), size caps, 3 submissions per email per hour, 40 per hour site-wide.
    The visitor gets back { ok } only: no ids, share links or PINs.
    ===================================================================== */
 import { Permissions, webMethod } from 'wix-web-module';
 import wixData from 'wix-data';
 import crypto from 'crypto';
 import { COLLECTION, ACCOUNTS, OPTS, logActivity, allItems } from 'backend/fleetCore';
+import { checkHuman } from 'backend/humanCheck';
 
 const LEADS = 'Leads';
 const TITLE = 'Fleet Evaluation & Strategy Report · Intake';
@@ -53,6 +54,9 @@ function cleanVehicle(v){
 async function run(/** @type {any} */ p){
   p = p && typeof p === 'object' ? p : {};
   if (txt(p.website, 100)) return { ok: true };                              // honeypot: bots fill the hidden field; pretend success
+  const human = checkHuman(p.hc);                                           // human check question + hidden field + minimum fill time
+  if (human === 'bot') return { ok: true };
+  if (human !== 'ok') throw new Error('F:The human check answer didn’t match. Please try the new question.');
 
   const company = txt(p.company, 120), name = txt(p.name, 100), phone = txt(p.phone, 40), email = txt(p.email, 254).toLowerCase();
   if (!company || !name || !phone || !EMAIL.test(email)) throw new Error('F:Please complete your name, company, phone and a valid email.');

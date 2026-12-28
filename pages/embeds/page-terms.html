@@ -770,7 +770,7 @@ a.mm__c:hover .mm__ph img{transform:scale(1.06)}
       btn.disabled = true; btn.querySelector('span').textContent = 'Sending…';
       if (!inFrame) { setTimeout(() => finish(true), 500); return; }
       const id = kind + '-' + Date.now(); pending[id] = finish;
-      toParent({ type: 'lp-lead', id, form: kind, data, page: PAGE.key, ts: new Date().toISOString(), utm });
+      toParent({ type: 'lp-lead', id, form: kind, data, hc: window.__hc ? window.__hc(f) : null, page: PAGE.key, ts: new Date().toISOString(), utm });
       setTimeout(() => { if (pending[id]) { delete pending[id]; finish(false); } }, 12000);
     });
   });

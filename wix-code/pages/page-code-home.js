@@ -10,6 +10,8 @@
 //   3. Set the Leads collection permissions so that "Anyone" can ADD items
 //      (and only Admin can read, update or delete).
 //   3b. NEW: also create backend/reportIntake.web.js (Code panel -> Backend) for "Begin your report".
+//      Lead forms are saved by backend/leadSubmit.web.js (human check + limits). After it is live, set Leads
+//      permissions to: insert = Admin only (the backend inserts with elevated rights).
 //   4. Add a Wix Automation (or a backend data hook) on new Leads items to email Luke
 //      and send the visitor's confirmation.
 // =====================================================================
@@ -19,6 +21,7 @@ import wixLocation from 'wix-location';
 import wixWindowFrontend from 'wix-window-frontend';
 import * as wixSeoFrontend from 'wix-seo-frontend';
 import { submitReportIntake } from 'backend/reportIntake.web';
+import { submitLead } from 'backend/leadSubmit.web';
 
 const EMBED_ID = '#html1';
 const COLLECTION = 'Leads';
@@ -61,32 +64,14 @@ $w.onReady(function () {
 
             // A form was submitted inside the embed
             case 'lp-lead': {
-                const d = msg.data || {};
-                const item = {
-                    form: msg.form || '',
-                    name: d.name || '',
-                    company: d.company || '',
-                    phone: d.phone || '',
-                    email: d.email || '',
-                    vehicleCount: d.vehicle_count || '',
-                    timing: d.timing || '',
-                    changing: d.changing || '',
-                    preference: d.preference || '',
-                    vehicle: d.vehicle || '',
-                    mileage: d.mileage || '',
-                    annualMiles: d.annual_miles || '',
-                    payoff: d.payoff || '',
-                    page: msg.page || 'home',
-                    utm: JSON.stringify(msg.utm || {}),
-                    submittedAt: new Date()
-                };
+                // Checked on the server (backend/leadSubmit.web.js): human check, size caps, rate limits, then the Leads insert.
                 try {
-                    await wixData.insert(COLLECTION, item);
-                    embed.postMessage({ type: 'lp-lead-ack', id: msg.id, ok: true });
-                    safeTrack('lead_submit', { form: item.form });
+                    const r = await submitLead({ form: msg.form || '', data: msg.data || {}, page: msg.page || 'home', utm: msg.utm || {}, hc: msg.hc || null });
+                    embed.postMessage({ type: 'lp-lead-ack', id: msg.id, ok: !!(r && r.ok), error: r && r.error ? r.error : '' });
+                    if (r && r.ok) safeTrack('lead_submit', { form: msg.form || '' });
                 } catch (err) {
-                    console.error('Lead insert failed', err);
-                    embed.postMessage({ type: 'lp-lead-ack', id: msg.id, ok: false });
+                    console.error('Lead submit failed', err);
+                    embed.postMessage({ type: 'lp-lead-ack', id: msg.id, ok: false, error: 'server' });
                 }
                 break;
             }

@@ -1,0 +1,14 @@
+[
+  {"id": "q1",  "q": "Texas ____ Fleet",                              "a": ["pro"]},
+  {"id": "q2",  "q": "Texas Pro ____",                                "a": ["fleet"]},
+  {"id": "q3",  "q": "____ Pro Fleet",                                "a": ["texas"]},
+  {"id": "q4",  "q": "What is 3 + 4? (type the number)",              "a": ["7", "seven"]},
+  {"id": "q5",  "q": "What is 6 + 5? (type the number)",              "a": ["11", "eleven"]},
+  {"id": "q6",  "q": "What is 2 × 8? (type the number)",              "a": ["16", "sixteen"]},
+  {"id": "q7",  "q": "What color is a school bus?",                   "a": ["yellow"]},
+  {"id": "q8",  "q": "How many wheels does a car usually have?",      "a": ["4", "four"]},
+  {"id": "q9",  "q": "The opposite of buy is ____",                   "a": ["sell"]},
+  {"id": "q10", "q": "Which is a vehicle: truck, banana or pillow?",  "a": ["truck"]},
+  {"id": "q11", "q": "Type the first letter of the alphabet",         "a": ["a"]},
+  {"id": "q12", "q": "What is 10 - 4? (type the number)",             "a": ["6", "six"]}
+]

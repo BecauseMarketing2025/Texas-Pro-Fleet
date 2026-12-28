@@ -575,7 +575,7 @@ a.mm__c:hover .mm__ph img{transform:scale(1.06)}
         <p class="lede rv" id="cta-p" style="margin-top:16px">A short call, by phone. Bring what&rsquo;s changing in your business; we bring the questions that matter at replacement time.</p>
         <ul class="cta__pts rv"><li>One vehicle or an entire fleet, with no minimums</li><li>Any make or model, through nine company-owned dealerships and a nationwide network</li><li>Leasing, purchasing, or buying and selling a business</li></ul>
       </div>
-      <div class="form rv" id="form">
+      <div class="form rv" id="form" data-form="strategy_call">
         <form novalidate>
           <p class="form__h">Schedule Strategy Call</p>
           <p class="form__sub" id="form-sub">Tell us a little about your vehicles. We&rsquo;ll take it from there.</p>
@@ -759,7 +759,7 @@ a.mm__c:hover .mm__ph img{transform:scale(1.06)}
     const btn = $('f-go'); btn.disabled = true; btn.querySelector('span').textContent = 'Sending…';
     if (!inFrame) { setTimeout(() => done(true), 500); return; }
     pending = id;
-    toParent({ type: 'lp-lead', id, form: 'strategy_call', data, page: cur ? 'industry:' + cur.slug : 'industries', utm: {} });
+    toParent({ type: 'lp-lead', id, form: 'strategy_call', data, hc: window.__hc ? window.__hc(f) : null, page: cur ? 'industry:' + cur.slug : 'industries', utm: {} });
     setTimeout(() => { if (pending === id) done(false); }, 12000);
   });
   function done(ok){
