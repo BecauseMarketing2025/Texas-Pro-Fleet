@@ -2,6 +2,7 @@
 Luke clicks (or uses arrow keys / swipe) through a title slide, six steps and a closing slide; the same story is the
 storyboard for the explainer video. Standalone page: no site header/footer, 100% of the viewport per slide."""
 
+import videomodal
 STEPS = [
  dict(k='Step 1', t='Tell us about one vehicle', s='About two minutes. Estimates are fine.',
       p='Start with your largest or most urgent vehicle: the year, make and model, current mileage, miles per year and a rough payoff. No VIN lookup, no paperwork, and no minimum fleet size.',
@@ -199,7 +200,7 @@ def page(ns):
              '<h1 style="margin-top:20px">Your fleet, <em>planned</em><br>36 months ahead.</h1>'
              '<p class="lede">How the Fleet Evaluation &amp; Strategy Report works, in six steps.</p>'
              '<p class="hint">Use <kbd>&rarr;</kbd> <kbd>&larr;</kbd> or swipe &nbsp;&middot;&nbsp; <kbd>F</kbd> for full screen</p>'
-             '<div class="acts"><button class="btn" type="button" onclick="document.getElementById(\'next\').click()">Start <span aria-hidden="true">&rarr;</span></button></div></div></div></section>')
+             '<div class="acts"><button class="btn" type="button" onclick="document.getElementById(\'next\').click()">Start <span aria-hidden="true">&rarr;</span></button><button class="btn btn--ghost" type="button" data-video="how-it-works">Watch the 2-min video <span aria-hidden="true">&#9654;</span></button></div></div></div></section>')
     slides.append(title)
     slides.append('<section class="slide" aria-label="The problem">'+bg(U('1547269257-ee55681ca2cd'))+'<div class="anim" style="max-width:1300px;margin:0 auto;width:100%"><p class="k">Why &middot; The problem</p>'
                   '<h2 class="big" style="margin-top:18px;font-size:clamp(2.2rem,min(5.2vw,9.6vh),5.2rem);max-width:19ch">Most fleets are replaced <em>when something breaks</em>, not when the numbers say so.</h2>'
@@ -269,6 +270,7 @@ def page(ns):
 <div class="bar"><div class="nav"><button id="prev" type="button" aria-label="Previous slide">&larr;</button><button id="next" type="button" aria-label="Next slide">&rarr;</button></div>
 <div class="prog" aria-hidden="true"><i></i></div><div class="dots">{''.join(dots)}</div><div class="cnt" aria-live="polite">1 / {len(slides)}</div></div>
 </main>
+{videomodal.block('how-it-works')}
 <script>{DECK_JS}</script>
 </body>
 </html>

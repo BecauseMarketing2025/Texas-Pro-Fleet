@@ -1,6 +1,7 @@
 # Texas Pro Fleet · site pages content. Each page: path, file, SEO, hero, body sections (HTML), FAQs.
 # Copy rules: "we" voice, company-forward; no invented statistics; estimates are never promises.
 
+import videomodal
 UNS = lambda pid, w=2000: f'https://images.unsplash.com/photo-{pid}?auto=format&fit=crop&q=75&w={w}'
 WIX = lambda f: f'https://static.wixstatic.com/media/{f}' + ('/v1/fit/w_1920,h_1920,q_85/img.webp' if f.endswith('.png') else '')
 
@@ -212,6 +213,7 @@ PAGES.append(dict(
  service='Fleet evaluation and strategy reports', faqs=REP_FAQ, sample=True, forecast=True,
  body=f'''
 <!--FORECAST-->
+{videomodal.section('reports')}
 <section class="sec" id="report"><div class="wrap">
   <header class="sec__head"><div><p class="k rv">Two ways to start</p><h2 class="h2 rv">A quick forecast or the <em>full picture</em>.</h2></div>
   <p class="lede rv">Most businesses start with the free Fleet Forecast. The full report follows when you want every vehicle planned.</p></header>
