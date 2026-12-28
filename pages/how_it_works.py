@@ -231,7 +231,7 @@ def page(ns):
                   '<div class="why"><div><i>Strategy first</i><b>A plan before a purchase</b><span>The Fleet Forecast is free, and the full report tells you what to do whether or not you buy from us.</span></div>'
                   '<div><i>Buying power</i><b>Nine dealerships and a nationwide network</b><span>Company-owned dealerships plus hundreds of dealers in our fleet network, so any make or model is sourced at fleet pricing.</span></div>'
                   '<div><i>Built for Texas business</i><b>We work with business owners</b><span>Years of helping business owners with the right financial tools, from leasing structure to buying and selling a company.</span></div>'
-                  '<div><i>A person, not a portal</i><b>Reviewed before you see it</b><span>Every report is reviewed by Luke, then shared privately by PIN-protected link or in your My Fleet portal.</span></div></div></div></section>')
+                  '<div><i>A person, not a portal</i><b>Reviewed before you see it</b><span>Every report is reviewed by our team of experts, then shared privately by PIN-protected link or in your My Fleet portal.</span></div></div></div></section>')
     path = ''.join(f'<li>{s["t"]}</li>' for s in STEPS)
     slides.append('<section class="slide" aria-label="Get started">'+bg(U('1746311528667-1038fe0c8c46'),'bgi--c')+'<div class="end"><div class="anim"><p class="k">Ready when you are</p>'
                   '<h2 style="font-size:clamp(2.2rem,min(6vw,10vh),5rem)">Start with <em>one vehicle</em>.</h2>'
